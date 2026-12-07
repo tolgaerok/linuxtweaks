@@ -400,6 +400,19 @@ On the 🎮 GPU tab, NVIDIA only. Browsers, chat apps and terminals stop sitting
 | [KDE bug 499560](https://bugs.kde.org/show_bug.cgi?id=499560) | plasmashell grabbing 500 MB and more of VRAM on NVIDIA, why the driver's own profile already limits it |
 | [Solus nvidia-580-glx-driver](https://github.com/getsolus/packages/blob/main/packages/n/nvidia-580-glx-driver/pspec_x86_64.xml) | Solus ships NVIDIA's own profile file, the setting is there. Solus has no GPU tab, it gets one with just this card |
 
+## 📦 eopkg 6
+
+On the 🧩 Extras tab. Swaps just eopkg for unstable's eopkg 6 while stable's still on 5, and back again. `lib/eopkg6.sh` does it.
+
+| Source | What I took from it |
+|---|---|
+| [eopkg v6.0.0 released](https://getsol.us/2026/12/eopkg-6/) | parallel downloads and installs, all checks before anything on disk changes |
+| [eopkg recipe](https://github.com/getsolus/packages/blob/main/packages/e/eopkg/package.yml) | unstable has 6.0.1 release 57, one bundled package that only needs glibc |
+| [Repo management](https://help.getsol.us/docs/user/package-management/repo-management/) | unstable is for testing before stable, updating the whole box from it is risky, so I only take eopkg |
+| [eopkg index.py](https://github.com/getsolus/eopkg/blob/main/pisi/index.py) and [util.py](https://github.com/getsolus/eopkg/blob/main/pisi/util.py) | every package in the index has a sha1 `PackageHash` and a `PackageURI`, the index has its own `.sha1sum` next to it |
+| [eopkg install.py](https://github.com/getsolus/eopkg/blob/main/pisi/operations/install.py) | a repo download gets its hash checked, `eopkg it <file>` doesn't, so I check the sha1 myself first. `--reinstall` skips the already installed check, that's how Back to eopkg 5 gets stable's one back |
+| [eopkg issues](https://github.com/getsolus/eopkg/issues) | where eopkg bugs go |
+
 <div align="center">
 
 [⬅ Back to the README](README.md) · [📚 All sources](SOURCES.md) · [🎩 Fedora sources](SOURCES-FEDORA.md) · [🪨 AerynOS sources](SOURCES-AERYNOS.md) · [⬆ Back to top](#top)

@@ -9,7 +9,7 @@
 **My one app for keeping Fedora and Solus up to date and running well.**
 
 [![Fedora](https://img.shields.io/badge/Version-8.2.105-51A2DA?label=Fedora%2044%2B&logo=fedora&logoColor=white)](#-fedora)
-[![Solus](https://img.shields.io/badge/Solus-8.2.94-5294E2?label=Solus%204.9&logo=solus&logoColor=white)](#-solus)
+[![Solus](https://img.shields.io/badge/Solus-8.2.95-5294E2?label=Solus%204.9&logo=solus&logoColor=white)](#-solus)
 [![AerynOS](https://img.shields.io/badge/AerynOS-1.0.33-b48ead?label=AerynOS&logoColor=white)](#-aerynos)
 [![KDE Plasma](https://img.shields.io/badge/KDE_Plasma-6-1D99F3?logo=kde&logoColor=white)](https://kde.org/plasma-desktop)
 [![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)](https://www.python.org)
@@ -69,7 +69,7 @@ It runs on **Fedora** and on **Solus**. Same app, same tabs, same look. Undernea
 | 🎮 **GPU** | Fedora: where the NVIDIA driver comes from, the right branch for your card, and the tweaks Solus ships. All 3 with NVIDIA: the VRAM limit |
 | 📦 **Boxes** | Fedora, Debian or Arch in a box with distrobox. On Fedora, LumineCapture for screenshots with OCR too |
 | ❄️ **Nix** | The Nix package manager next to yours: install a program for good, or try it without installing |
-| 🧩 **Extras** | Fixes and apps for one job each. WPS Office's crashing cloud helper, and on Solus LumineCapture and MEGAsync |
+| 🧩 **Extras** | Fixes and apps for one job each. WPS Office's crashing cloud helper, and on Solus LumineCapture, MEGAsync and eopkg 6 |
 | 🩺 **Health** | A quick look over the whole PC, with a fix button where there is one, and a report you can send |
 
 ### 🫟 Updates
@@ -153,6 +153,8 @@ On Solus, Extras has two apps as well:
 
 - **LumineCapture**, screenshots with OCR, installed straight on your system so KWin lets it capture, with Install, Update and Remove
 - **MEGAsync**, in its own Debian 13 box with MEGA's own repo, so Solus stays clean and **Update all** in Boxes keeps it current. It shows up in your app menu like a normal app. Remove takes the box away, your MEGA folder and login stay
+
+And **eopkg 6** while stable's still on 5. eopkg 6 downloads and installs in parallel, way quicker, but it's only in unstable so far. It's one bundled package, so **Try eopkg 6** swaps just eopkg and the rest of your box stays on stable. The download gets checked against the unstable index before it goes in. **Back to eopkg 5** reinstalls stable's own. LinuxTweaks works the same on both, and the card goes quiet once 6 is in stable
 
 ### 🩺 Health
 
@@ -319,7 +321,7 @@ Uninstalling takes the app, its timers, the menu launcher and its settings. Your
 | **🎮 GPU** | Fedora: where the driver comes from, the branch, multimedia, and the tweaks with Apply all tweaks. All 3 with NVIDIA: NVIDIA VRAM limit, its switch, the list, on the GPU right now with + Add, Apply |
 | **📦 Boxes** | Distrobox: what's set up, My boxes with their logos and Open terminal, Update, Stop and Delete, New box. On Fedora, Apps like LumineCapture |
 | **❄️ Nix** | Install a program for good or try it without installing, Look it up, what's installed with Remove, Update them, Free up space, and nix-shell with your ~/default.nix. Refreshes by itself, Fix Nix when part of it's missing |
-| **🧩 Extras** | One switch per fix, with what it does and how. WPS Office's cloud helper, and on Solus LumineCapture and MEGAsync |
+| **🧩 Extras** | One switch per fix, with what it does and how. WPS Office's cloud helper, and on Solus LumineCapture, MEGAsync and eopkg 6 |
 | **🩺 Health** | Fourteen checks on cards (the newest are Firmware, Wake from sleep and Clock), Check again, Count from now, 📋 Report…, and a fix button where there is one |
 
 **Right click** the tray icon for the short menu, each line has its own little Nord icon:
