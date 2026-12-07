@@ -413,6 +413,16 @@ On the 🧩 Extras tab. Swaps just eopkg for unstable's eopkg 6 while stable's s
 | [eopkg install.py](https://github.com/getsolus/eopkg/blob/main/pisi/operations/install.py) | a repo download gets its hash checked, `eopkg it <file>` doesn't, so I check the sha1 myself first. `--reinstall` skips the already installed check, that's how Back to eopkg 5 gets stable's one back |
 | [eopkg issues](https://github.com/getsolus/eopkg/issues) | where eopkg bugs go |
 
+## 📝 Changed config files
+
+The Compare window after updates and on Health. Keep yours or use the new one for each `.newconfig`, one Apply.
+
+| Source | What I took from it |
+|---|---|
+| [eopkg atomicoperations.py](https://github.com/getsolus/eopkg/blob/main/pisi/atomicoperations.py) | `rename_configs()` only makes a `.newconfig` when you changed the file, yours stays put. nothing ever cleans them up, so the tray offers it |
+| [Solus configuration files](https://help.getsol.us/docs/user/software/configuration_files/) | your `/etc` changes are kept through updates, defaults live in `/usr/share/defaults` |
+| [systemd.service(5), TimeoutStopFailureMode](https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html) | `abort` sends SIGABRT when a stop times out, that's why a slow NetworkManager restart showed up as a crash. the network ones are out of the restart list now |
+
 <div align="center">
 
 [⬅ Back to the README](README.md) · [📚 All sources](SOURCES.md) · [🎩 Fedora sources](SOURCES-FEDORA.md) · [🪨 AerynOS sources](SOURCES-AERYNOS.md) · [⬆ Back to top](#top)
