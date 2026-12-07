@@ -1158,6 +1158,29 @@ On the 🎮 GPU tab, NVIDIA only. Browsers, chat apps and terminals stop sitting
 | [aerynOS nvidia-graphics-driver recipe](https://github.com/AerynOS/recipes/blob/main/n/nvidia-graphics-driver/pkg/limit-vram-usage) | aeryn ships the same list with code, coolercontrol, electron and yakuake added, so those are in mine too |
 | [KDE bug 499560](https://bugs.kde.org/show_bug.cgi?id=499560) | plasmashell grabbing 500 MB and more of VRAM on NVIDIA, why the driver's own profile already limits it |
 
+## 🗂️ Samba sharing (7 Dec)
+
+On the 🧩 Extras tab. One switch shares the PC: samba, nmb, wsdd, avahi, the firewall, the usershares group for Dolphin's Share tab, `samba_enable_home_dirs`, and `restorecon` on your home. Files another distro on the same disk wrote come up `unlabeled_t` and smbd gets denied on them, that's what broke making folders on my G4.
+
+| Source | What I took from it |
+|---|---|
+| [Fedora quick docs, samba](https://docs.fedoraproject.org/en-US/quick-docs/samba/) | `dnf install samba`, `systemctl enable --now smb`, firewalld `samba` service, `smbpasswd -a`, `samba_share_t` and `restorecon -R`. It's old (F32), says nothing on wsdd, nmb or usershares |
+| [samba.spec on Fedora dist-git](https://src.fedoraproject.org/rpms/samba) | samba-usershares makes the `usershares` group and `/var/lib/samba/usershares` as 1770 root:usershares, so anyone in the group can add a share |
+| [wsdd](https://github.com/christgau/wsdd) | what makes Windows see the box, Fedora's package ships the firewalld `wsdd` (udp 3702) and `wsdd-http` (tcp 5357) services |
+| [smb.conf(5)](https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html) | `multicast dns register` is on by default and goes through avahi, so avahi-daemon has to run. NetBIOS off means old clients can't see you, so nmb stays |
+| [kdenetwork-filesharing](https://invent.kde.org/network/kdenetwork-filesharing) | the Share tab takes the group from the usershares folder and wants you in it, then a log out |
+| [KDE bug 516229](https://bugs.kde.org/show_bug.cgi?id=516229) | Fedora 43 Share tab failing with `cannot convert name "FEDORA\(null)" to a SID`, still open |
+| [restorecon(8)](https://man7.org/linux/man-pages/man8/restorecon.8.html) | puts the default labels back, `-R` goes down the folders |
+| [sg(1)](https://man7.org/linux/man-pages/man1/sg.1.html) | run Dolphin with the new group right now, no log out |
+
+## 📝 Changed config files, Fedora (7 Dec)
+
+The Solus Compare window on Fedora: each `.rpmnew` gets the diff, a pick made for you and keep yours / use the new one / later, one Apply for the lot. Use the new one keeps yours as `.rpmold`.
+
+| Source | What I took from it |
+|---|---|
+| [RPM spec, %config(noreplace)](https://rpm-software-management.github.io/rpm/manual/spec.html) | rpm only leaves an `.rpmnew` when you changed the file, so lines only yours have are your own change |
+
 <div align="center">
 
 [⬅ Back to the README](README.md) · [📚 All sources](SOURCES.md) · [🌀 Solus sources](SOURCES-SOLUS.md) · [🪨 AerynOS sources](SOURCES-AERYNOS.md) · [⬆ Back to top](#top)
