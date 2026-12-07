@@ -10,7 +10,7 @@
 
 [![Fedora](https://img.shields.io/badge/Version-8.2.107-51A2DA?label=Fedora%2044%2B&logo=fedora&logoColor=white)](#-fedora)
 [![Solus](https://img.shields.io/badge/Solus-8.2.98-5294E2?label=Solus%204.9&logo=solus&logoColor=white)](#-solus)
-[![AerynOS](https://img.shields.io/badge/AerynOS-1.0.33-b48ead?label=AerynOS&logoColor=white)](#-aerynos)
+[![AerynOS](https://img.shields.io/badge/AerynOS-1.0.34-b48ead?label=AerynOS&logoColor=white)](#-aerynos)
 [![KDE Plasma](https://img.shields.io/badge/KDE_Plasma-6-1D99F3?logo=kde&logoColor=white)](https://kde.org/plasma-desktop)
 [![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)](https://www.python.org)
 [![PyQt5](https://img.shields.io/badge/PyQt5-GUI-41CD52?logo=qt&logoColor=white)](https://www.riverbankcomputing.com/software/pyqt)
@@ -69,7 +69,7 @@ It runs on **Fedora** and on **Solus**. Same app, same tabs, same look. Undernea
 | 🎮 **GPU** | Fedora: where the NVIDIA driver comes from, the right branch for your card, and the tweaks Solus ships. All 3 with NVIDIA: the VRAM limit |
 | 📦 **Boxes** | Fedora, Debian or Arch in a box with distrobox. On Fedora, LumineCapture for screenshots with OCR too |
 | ❄️ **Nix** | The Nix package manager next to yours: install a program for good, or try it without installing |
-| 🧩 **Extras** | Fixes and apps for one job each. WPS Office's crashing cloud helper, samba sharing on Fedora, and on Solus LumineCapture, MEGAsync and eopkg 6 |
+| 🧩 **Extras** | Fixes and apps for one job each. WPS Office's crashing cloud helper, samba sharing on Fedora and AerynOS, and on Solus LumineCapture, MEGAsync and eopkg 6 |
 | 🩺 **Health** | A quick look over the whole PC, with a fix button where there is one, and a report you can send |
 
 ### 🫟 Updates
@@ -82,7 +82,7 @@ It runs on **Fedora** and on **Solus**. Same app, same tabs, same look. Undernea
 - **Popups that show you first.** *📦 Show updates* opens the list of what's waiting, and you install from there. *Later…* opens a small window to pick when I remind you, 1 hour to 2 days with − and +. It remembers your pick
 - **Installs when you say so.** In its own window: the steps, a progress bar and dnf's or eopkg's own live output, its download bars moving like in a terminal. One password box that says what it's for. Afterwards it checks what really went in, so anything the package manager held back shows up with its reason instead of a fake "all done"
 - **Spinning dots** whenever it's busy: checking, a password job, Apply, installing
-- **Cleans up after.** A card for each thing left: reboot for a new kernel, restart services still running old code, remove packages nothing needs, compare changed config files (`.rpmnew` on Fedora, `.newconfig` on Solus). Each one gets the diff and a pick, keep yours or use the new one (yours saved as `.lt-old` on Solus, `.rpmold` on Fedora), and one Apply does the lot. The network ones aren't restarted after updates on Solus any more, they drop you offline
+- **Cleans up after.** A card for each thing left: reboot for a new kernel, restart services still running old code, remove packages nothing needs, compare changed config files (`.rpmnew` on Fedora, `.newconfig` on Solus). Each one gets the diff and a pick, keep yours or use the new one (yours saved as `.lt-old` on Solus, `.rpmold` on Fedora), and one Apply does the lot. The network ones aren't restarted after updates on Solus and AerynOS any more, they drop you offline
 - **You pick which services restart.** A tick box each. The safe ones are ticked, the ones that cut something off (your internet, bluetooth, VPN, shares, containers) start unticked and say why. Nothing restarts till you press the button
 - **Weekly maintenance, if you want it.** Cleans the package cache, trims the journal, runs SSD TRIM if your distro isn't already doing it
 - **Keep logs up to.** How much disk the system journal may take. 500 MB holds weeks, out of the box it can grow to 4 GB
@@ -150,6 +150,8 @@ Then type a program's name, like `btop`:
 Fixes for one app or one problem, each with its own switch, and off always puts it back. First one: **Stop WPS Office's cloud helper crashing**. wpscloudsvr in the WPS flatpak keeps segfaulting, so /dev/null goes in its place and it never starts. WPS works fine, you only lose its cloud sync, and it's put back by itself after a reboot or a WPS update.
 
 On Fedora there's **Samba sharing** too. One switch shares this PC so Windows and Dolphin's Network can see it: samba, wsdd, the firewall, the usershares group so Dolphin's Share tab works, and SELinux labels in your home put back (files written from another distro on the same disk come up unlabeled and samba can't touch them). It shows a ✓ or ✗ for each bit, **Fix these** sorts the ✗ ones in one password box, and **Samba password…** sets the password other PCs log in with. Off only takes back what it turned on.
+
+AerynOS has the same card. AerynOS ships samba with no services and no wsdd, so the switch writes its own `smb.conf` and services, gets wsdd from its GitHub (checked against a fixed sha256) so Windows sees you, and adds **Share on network** to the right click menu on folders in Dolphin. If firewalld is on, it opens it for samba.
 
 On Solus, Extras has two apps as well:
 
@@ -323,7 +325,7 @@ Uninstalling takes the app, its timers, the menu launcher and its settings. Your
 | **🎮 GPU** | Fedora: where the driver comes from, the branch, multimedia, and the tweaks with Apply all tweaks. All 3 with NVIDIA: NVIDIA VRAM limit, its switch, the list, on the GPU right now with + Add, Apply |
 | **📦 Boxes** | Distrobox: what's set up, My boxes with their logos and Open terminal, Update, Stop and Delete, New box. On Fedora, Apps like LumineCapture |
 | **❄️ Nix** | Install a program for good or try it without installing, Look it up, what's installed with Remove, Update them, Free up space, and nix-shell with your ~/default.nix. Refreshes by itself, Fix Nix when part of it's missing |
-| **🧩 Extras** | One switch per fix, with what it does and how. WPS Office's cloud helper, samba sharing on Fedora, and on Solus LumineCapture, MEGAsync and eopkg 6 |
+| **🧩 Extras** | One switch per fix, with what it does and how. WPS Office's cloud helper, samba sharing on Fedora and AerynOS, and on Solus LumineCapture, MEGAsync and eopkg 6 |
 | **🩺 Health** | Fourteen checks on cards (the newest are Firmware, Wake from sleep and Clock), Check again, Count from now, 📋 Report…, and a fix button where there is one |
 
 **Right click** the tray icon for the short menu, each line has its own little Nord icon:
@@ -381,7 +383,7 @@ Turning a switch off in the app is the easy way. By hand, delete the file and re
 | CPU scheduler kept after a reboot | `/etc/scx_loader/config.toml` |
 | Extra DNS for boxes | `/etc/systemd/resolved.conf.d/90-linuxtweaks-dns.conf`, then `sudo systemctl restart systemd-resolved` |
 | WPS Office's cloud helper | `linuxtweaks-wps-mask-boot.service` and `linuxtweaks-wps-mask.path` in `/etc/systemd/system`, `sudo systemctl disable --now` them first |
-| Samba sharing (Fedora) | what it turned on is listed in `/etc/samba/.lt-samba-setup`. Switch it off in Extras first |
+| Samba sharing (Fedora, AerynOS) | what it turned on is listed in `/etc/samba/.lt-samba-setup`. Switch it off in Extras first |
 | Background extras (Fedora) | Undo on the Health card. By hand: `sudo systemctl enable --now dnf-makecache.timer` (or `abrtd`, `pmcd`), and delete `~/.config/autostart/org.kde.discover.notifier.desktop` for Discover's notifier. KMail, on both: Put it back on the card, or `sudo dnf install kmail kontact` / `sudo eopkg it kmail kontact` |
 | Wake from sleep | **Let everything wake it again** on the Health card. By hand: `sudo rm /etc/udev/rules.d/90-linuxtweaks-wake.rules` and reboot |
 | NVIDIA VRAM limit | `/etc/nvidia/nvidia-application-profiles-rc.d/linuxtweaks-vram-limit`, delete it and restart the apps |

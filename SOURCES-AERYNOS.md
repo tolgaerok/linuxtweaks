@@ -493,3 +493,19 @@ New card at the bottom of the Memory tab, one switch for Firefox and one for Lib
 | [StaticPrefList.yaml](https://raw.githubusercontent.com/mozilla-firefox/firefox/main/modules/libpref/init/StaticPrefList.yaml) | the 4 Cache in RAM too prefs and their defaults, memory cache size is in KB, session interval in ms (15000) |
 | [Mozilla bug 77975](https://bugzilla.mozilla.org/show_bug.cgi?id=77975) | user.js values land in prefs.js and stay, so off takes them out of prefs.js too |
 | [rsync(1)](https://download.samba.org/pub/rsync/rsync.1) | `--inplace` leaves a half written file if it's cut off and clashes with `--delay-updates`, so saves stay whole files |
+
+## 🗂️ Samba sharing card (7 Dec)
+
+Extras tab. Checked on the AerynOS desktop (moss 0.26.10) and the recipes:
+
+- `samba` 4.22 is in the repo but ships no smb/nmb units, so the card writes its own
+- no `wsdd`, `kdenetwork-filesharing` or `ufw` in the repo. `firewalld` is (since Oct), the card opens it only if it's running
+- wsdd v0.9 comes from its GitHub, sha256 pinned
+
+| Source | What it says |
+|---|---|
+| [smbpasswd(8)](https://www.samba.org/samba/docs/current/man-html/smbpasswd.8.html) | `-s` reads the password from stdin, `-a` needs root, `-c` picks the smb.conf |
+| [smb.conf(5), usershares](https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html) | the usershare dir's permissions say who can share, example is 1770 |
+| [wsdd releases](https://github.com/christgau/wsdd/releases) | v0.9 is the newest |
+| [AerynOS recipes, samba](https://github.com/AerynOS/recipes) | systemd units are commented out of the build |
+| [More choice and developing tooling](https://aerynos.com/blog/2026/11/02/more-choice-and-developing-tooling/) | `moss pkg add` / `pkg remove` |
