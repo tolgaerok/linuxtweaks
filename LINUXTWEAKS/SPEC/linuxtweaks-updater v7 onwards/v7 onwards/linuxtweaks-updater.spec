@@ -1,5 +1,5 @@
 Name:           linuxtweaks-updater
-Version:        8.2.107
+Version:        8.2.108
 Release:        1%{?dist}
 Summary:       🛡️ Tolga's personal System tray for 📦 dnf/flatpak updates
 License:        GPL-3.0-or-later
@@ -354,6 +354,9 @@ if [ "$1" -eq 0 ]; then
 fi
 
 %changelog
+* Wed Dec 09 2026 Tolga Erok <kingtolga@gmail.com> - 8.2.108-1
+- cpu scheduler list only shows the ones you've actually got
+
 * Mon Dec 07 2026 Tolga Erok <kingtolga@gmail.com> - 8.2.107-1
 - samba sharing card in Extras, one switch and it fixes what's missing
 - changed config files: diff, a pick for each and one Apply for the lot
