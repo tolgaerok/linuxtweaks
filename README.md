@@ -69,7 +69,7 @@ It runs on **Fedora** and on **Solus**. Same app, same tabs, same look. Undernea
 | 🎮 **[GPU](docs/gpu.md)** | Fedora: where the NVIDIA driver comes from, the right branch for your card, and the tweaks Solus ships. All 3 with NVIDIA: the VRAM limit |
 | 📦 **[Boxes](docs/boxes.md)** | Fedora, Debian or Arch in a box with distrobox. On Fedora, LumineCapture for screenshots with OCR too |
 | ❄️ **[Nix](docs/nix.md)** | The Nix package manager next to yours: install a program for good, or try it without installing |
-| 🧩 **[Extras](docs/extras.md)** | Fixes and apps for one job each. WPS Office's crashing cloud helper, samba sharing on Fedora and AerynOS, and on Solus LumineCapture, MEGAsync and eopkg 6 |
+| 🧩 **[Extras](docs/extras.md)** | Fixes and apps for one job each. WPS Office's crashing cloud helper, samba sharing on all three, and on Solus LumineCapture, MEGAsync and eopkg 6 |
 | 🩺 **[Health](docs/health.md)** | A quick look over the whole PC, with a fix button where there is one, and a report you can send |
 
 🌀 **On Solus and want eopkg 6 before stable gets it?** Extras has a card for it, Try swaps just eopkg for unstable's one, Back puts 5 back. [How it works](docs/extras.md#-eopkg-6)
