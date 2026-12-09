@@ -23,7 +23,7 @@
 [![Last commit](https://img.shields.io/github/last-commit/tolgaerok/linuxtweaks)](https://github.com/tolgaerok/linuxtweaks/commits/main)
 [![Stars](https://img.shields.io/github/stars/tolgaerok/linuxtweaks?style=flat)](https://github.com/tolgaerok/linuxtweaks/stargazers)
 
-[What it does](#what-it-does) · [Install](#installation) · [Using it](#using-it) · [How it works](#how-it-works) · [Troubleshooting](#%EF%B8%8F-troubleshooting) · [Sources](SOURCES.md)
+[What it does](#what-it-does) · [Install](#installation) · [📖 The wiki](docs/Home.md) · [Troubleshooting](docs/troubleshooting.md)
 
 </div>
 
@@ -61,142 +61,16 @@ It runs on **Fedora** and on **Solus**. Same app, same tabs, same look. Undernea
 
 | Tab | In short |
 |---|---|
-| 🫟 **Updates** | DNF (Fedora) or eopkg (Solus) and Flatpak in one place, security fixes marked, installs when you say so |
-| 💽 **Drives** | I/O scheduler and read-ahead per drive, kept after a reboot |
-| 🧠 **Memory** | zram, swappiness, a few desktop tweaks and Browser in RAM, explained in plain words |
-| 🌐 **Network** | BBR, bigger buffers, CAKE, Wi-Fi power saving, IPv6, network shares |
-| 🐧 **Kernels** | Pick the default kernel, remove old ones safely |
-| 🎮 **GPU** | Fedora: where the NVIDIA driver comes from, the right branch for your card, and the tweaks Solus ships. All 3 with NVIDIA: the VRAM limit |
-| 📦 **Boxes** | Fedora, Debian or Arch in a box with distrobox. On Fedora, LumineCapture for screenshots with OCR too |
-| ❄️ **Nix** | The Nix package manager next to yours: install a program for good, or try it without installing |
-| 🧩 **Extras** | Fixes and apps for one job each. WPS Office's crashing cloud helper, samba sharing on Fedora and AerynOS, and on Solus LumineCapture, MEGAsync and eopkg 6 |
-| 🩺 **Health** | A quick look over the whole PC, with a fix button where there is one, and a report you can send |
-
-### 🫟 Updates
-
-- **Checks in the background.** DNF or eopkg and Flatpak, every 30 minutes unless you pick something else, and straight after the PC wakes up. New updates show up within the hour
-- **Honest when you're offline.** No internet and it says so, it never says "up to date" off an old list. Wifi back on and it checks straight away, no waiting for the next go
-- **Security fixes stand out.** Grouped by how bad they are, the worst first: Critical, Important, Moderate, then Low, each a card filled in its colour. On Fedora it reads the advisories dnf already downloads, on Solus the security releases in the eopkg index. Nothing extra goes online
-- **What changed in a package.** Everything waiting is in one window, a card per update, A to Z. The versions read old in yellow, a blue arrow, new in green. Click a DNF or eopkg one for its advisory and its changelog since your version
-- **The icon tells you.** Red with a number when updates are waiting, orange when a reboot is needed, green when you're up to date, yellow while it checks
-- **Popups that show you first.** *📦 Show updates* opens the list of what's waiting, and you install from there. *Later…* opens a small window to pick when I remind you, 1 hour to 2 days with − and +. It remembers your pick
-- **Installs when you say so.** In its own window: the steps, a progress bar and dnf's or eopkg's own live output, its download bars moving like in a terminal. One password box that says what it's for. Afterwards it checks what really went in, so anything the package manager held back shows up with its reason instead of a fake "all done"
-- **Spinning dots** whenever it's busy: checking, a password job, Apply, installing
-- **Cleans up after.** A card for each thing left: reboot for a new kernel, restart services still running old code, remove packages nothing needs, compare changed config files (`.rpmnew` on Fedora, `.newconfig` on Solus). Each one gets the diff and a pick, keep yours or use the new one (yours saved as `.lt-old` on Solus, `.rpmold` on Fedora), and one Apply does the lot. The network ones aren't restarted after updates on Solus and AerynOS any more, they drop you offline
-- **You pick which services restart.** A tick box each. The safe ones are ticked, the ones that cut something off (your internet, bluetooth, VPN, shares, containers) start unticked and say why. Nothing restarts till you press the button
-- **Weekly maintenance, if you want it.** Cleans the package cache, trims the journal, runs SSD TRIM if your distro isn't already doing it
-- **Keep logs up to.** How much disk the system journal may take. 500 MB holds weeks, out of the box it can grow to 4 GB
-- **Quick reboot.** Plasma hangs on the way out sometimes and the reboot sits there 40s. On, it gets killed straight away
-- **Sound when updates finish.** A little chime when the install window's done, so you can walk off. On out of the box
-
-Updated somewhere else, a terminal or Discover? The tray watches the package database and checks again a few seconds after, so the dot goes green straight away. **Reboot required** goes as soon as you've rebooted, it doesn't wait for the next check.
-
-### 💽 Drives
-
-Every real drive on a card, with its I/O scheduler and read-ahead and a dropdown to change each one. A change works straight away and stays after a reboot, for that exact drive. This used to be my LinuxTweaks-IO app.
-
-### 🧠 Memory
-
-Compressed swap in RAM (zram) and how eagerly Linux uses it: size, compression and swappiness, with **Recommended for this pc** and a **What these mean** button that explains every setting in plain words. Under it, **Desktop tweaks**: smooth big file copies, more file watchers for big projects, a safety net for kernel crashes, and **No freeze when RAM runs out**, which keeps what you used in the last second in RAM so a full RAM closes the biggest app instead of locking up the PC. At the bottom, **Browser in RAM**: one switch moves your Firefox or LibreWolf profile into RAM, so cookies, history and tabs stop hitting the disk. It's saved back the moment you close the browser, every minute while it's open and when you log out, no password, and turning it off puts the profile back where it was. Flatpak Firefox and LibreWolf work too, it gives them access to /dev/shm and takes it back off when you switch off. **Cache in RAM too**, under a browser that's in RAM, keeps its page cache in RAM and saves open tabs every minute instead of every 15 seconds, so even less hits the disk. The card shows what's been written to disk this week.
-
-### 🌐 Network
-
-What your connection uses right now, and switches for faster TCP (BBR), bigger buffers, CAKE on Wi-Fi and wired, Wi-Fi power saving off and IPv6 off. Drop network shares before the network goes, so logout and shutdown don't hang on an sshfs, samba or nfs share. Every switch says what it does.
-
-### 🐧 Kernels
-
-Every installed kernel, which one you're running and which one boots by default. Make another one the default and remove old ones safely. On Fedora that's grubby, and you can pick which new kernels take over when they install, so a Fedora kernel update doesn't push out your CachyOS one. On Solus it's clr-boot-manager with its `current` and `lts` kernels.
-
-Under them, **⚡ CPU scheduler (sched_ext)**: pick an scx scheduler and a mode from dropdowns, like a drive's scheduler in Drives. Each one says what it's good for, ★ says what suits this PC (lavd on a laptop, flash on a desktop), and **Keep it after a reboot** decides if it's just for now or saved. Only the ones you've actually got show up, scx_loader can know more than scx-scheds ships. **flash** in auto is the Solus default. It needs `scx-scheds` and `scx-tools`. Solus has them, on Fedora they come from the CachyOS addons COPR (`sudo dnf copr enable bieszczaders/kernel-cachyos-addons`). From my scx-picker.sh.
-
-On aerynOS, the **States** card lists your moss states. **Name it** gives a state a name you'll remember (for example "before the printing fix"), and the name shows on its row. Names are kept in `~/.config/aeryn-states/labels.txt`, moss never sees them. When **Tidy old states** removes states, their names go too.
-
-There are two more tabs. **📊 Disk space** shows how full each disk is, from duf, with a bar that goes yellow past 75% and red past 90%. Network shares show too if you flick **Look at shares too** on. **📶 Traffic** is live, from bandwhich: which app is sending and getting what right now, who it talks to, and every connection if you want them. It stops when you leave the tab. No password, it runs as root through my helper. Fedora has duf but no bandwhich in its own repos. On Fedora the Traffic tab has a **⬇ Get bandwhich** button: one password, it adds Terra (Fyra Labs) and installs bandwhich, then LinuxTweaks restarts on the Traffic tab ready to go.
-
-### 🎮 GPU
-
-NVIDIA on Fedora comes from a third party repo: Negativo17 or RPM Fusion. Never both, they ship the same things under different names, and the tab warns you with a red box if both are on and moves you over to one cleanly. It picks the right driver branch for your card (the 580 branch for GTX 900 and 10 series, the newest for everything after), switches Negativo17's multimedia repo on or off, and has the tweaks Solus ships in its own NVIDIA package, with **Apply all tweaks** to turn them on with one password. Each one says *Needs reboot* or *Needs log out*, and greys out when your driver doesn't have it.
-
-The **egl-wayland 1** switch keeps your desktop on the older Wayland bridge, the one Solus uses. Up to 8.2.80 it didn't really work: the driver loads every bridge it finds, so both got loaded and egl-wayland2 still came first. Since 8.2.81 it points the driver at a folder with every bridge except egl-wayland2, and updating to 8.2.81 moves you over by itself. A driver update that adds a new bridge gets picked up on its own. Log out and back in, then check: `grep -o 'libnvidia-egl-wayland[^ /]*' /proc/$(pgrep -nx plasmashell)/maps | sort -u` should only show `libnvidia-egl-wayland.so`. Flatpak apps keep their own bridges, the switch doesn't touch them. On the G4 (GTX 1650) the desktop felt quicker after the switch.
-
-Solus doesn't get the driver part. Solus packages its own NVIDIA driver, you install it from the Software Center the way the [Solus NVIDIA guide](https://help.getsol.us/docs/user/hardware/nvidia-gpu-drivers) says, and it already has those tweaks.
-
-**🟩 NVIDIA VRAM limit**, on all 3, only with the NVIDIA driver (Solus and AerynOS get a GPU tab with just this). Browsers, chat apps and terminals stop sitting on spare video memory, so games get more of it. It's the same setting NVIDIA's driver already uses for plasmashell and kwin. Flick it on, take apps off the list or add what's on the GPU right now with **+ Add**, it shows how much each one uses. Restart an app for it to kick in, the card says which ones still need it. OpenGL apps only, Vulkan apps and games ignore it. Got a `limit-vram-usage` file from nvidia-all or aeryn already? The card offers to take its apps over. Idea from Frogging-Family's nvidia-all.
-
-### 📦 Boxes
-
-My lt-boxes window as a tab. Distrobox runs other Linux distros in a box that shares your home folder: make a Fedora 44, Debian 13 or Arch box, open a terminal in it, update it, stop it or delete it, or **Update all** of them. **Set up distrobox** installs distrobox and podman, gives you a uid and gid range nobody else on the PC has and adds `box-update` to `~/.bashrc.d`, all with one password. Then it tests podman for real. If podman can't start because `newuidmap` has setuid and capabilities both (Fedora's kernel says no to that, it broke every box on Alex's PC), it fixes that and tests again. It leaves a PC where podman already works alone. A uid or gid range shorter than 65536 gets made 65536, apt in Debian and Ubuntu boxes needs gid 65534 in it, but never over another user's range. It also clears out layers podman can't read or delete any more, and if your router stops answering name lookups it adds Cloudflare and Quad9 next to it, so boxes can still download. A box whose first setup fails gets taken away again, with why.
-
-Boxes and images made under an old id range can't be opened, made or deleted any more. **Start boxes fresh…** clears podman out and starts again clean: every box and downloaded image goes, your home folder stays. It asks first, and Create tells you when that's what you need. A chip says when podman can't read its boxes. The chip at the top says **podman ready** or **podman can't start**, and **Create** runs the setup first, so a broken PC fixes itself. Debian and Arch boxes get your language built in first, Solus spells it differently and distrobox chokes on that.
-
-Each box shows its distro's logo. Making and updating boxes, Update all, Set up and Start fresh run in a real terminal, so you see everything and type your password there. It says Done or what went wrong, and the tab refreshes when you close it.
-
-**🧰 Apps** (Fedora) is for apps that have to live on the real system, not in a box. On Solus these moved to Extras. First one: **LumineCapture**, screenshots with OCR, installed straight on your system so KWin lets it capture. One row with what you have, what's newest and if KWin allows it, **Copy shortcut** for System Settings, and Install, Update or Remove. More apps go here later.
-
-### ❄️ Nix
-
-The Nix package manager, single user, next to eopkg or dnf. Thousands of extra programs your distro doesn't have, all in your home folder, nothing in /usr. **Install Nix** sets it up in a terminal so you can watch.
-
-Then type a program's name, like `btop`:
-
-- **Install for good** runs `nix-env -iA nixpkgs.btop` in a terminal, and it's there in every new terminal after
-- **Try without installing** gets it for one terminal only, tells you when it's ready, and it's gone again when you close that terminal
-- **🔍 Look it up** opens the NixOS package search in a new browser window, for when you're not sure of the name
-
-**Installed for good** lists what you kept with its version and a **Remove** button, plus **Update them** and **Free up space**. Nix and glibc-locales have no Remove, Nix needs them. **🐚 nix-shell** shows what's in your `~/default.nix`, a set you use together, with **Edit default.nix** and **Open nix-shell**. The tab refreshes by itself when Nix installs, or a program goes in or out. Save `~/default.nix` and it builds straight away, with a line saying it's ready or what's wrong. A **nixpkgs channel** chip, and **🔧 Fix Nix** shows up when part of Nix is missing. Once Nix is in, that terminal closes and a new one opens straight in nix-shell, Nix works there straight away. On AerynOS it goes in `~/.bashrc.d` and Plasma's env instead of `.bashrc`, so ssh, a tty, KRunner and the app menu see Nix too, after you log in again.
-
-### 🧩 Extras
-
-Fixes for one app or one problem, each with its own switch, and off always puts it back. First one: **Stop WPS Office's cloud helper crashing**. wpscloudsvr in the WPS flatpak keeps segfaulting, so /dev/null goes in its place and it never starts. WPS works fine, you only lose its cloud sync, and it's put back by itself after a reboot or a WPS update.
-
-On Fedora there's **Samba sharing** too. One switch shares this PC so Windows and Dolphin's Network can see it: samba, wsdd, the firewall, the usershares group so Dolphin's Share tab works, and SELinux labels in your home put back (files written from another distro on the same disk come up unlabeled and samba can't touch them). It shows a ✓ or ✗ for each bit, **Fix these** sorts the ✗ ones in one password box, and **Samba password…** sets the password other PCs log in with. Off only takes back what it turned on.
-
-AerynOS has the same card. AerynOS ships samba with no services and no wsdd, so the switch writes its own `smb.conf` and services, gets wsdd from its GitHub (checked against a fixed sha256) so Windows sees you, and adds **Share on network** to the right click menu on folders in Dolphin. If firewalld is on, it opens it for samba.
-
-On Solus, Extras has two apps as well:
-
-- **LumineCapture**, screenshots with OCR, installed straight on your system so KWin lets it capture, with Install, Update and Remove
-- **MEGAsync**, in its own Debian 13 box with MEGA's own repo, so Solus stays clean and **Update all** in Boxes keeps it current. It shows up in your app menu like a normal app. Remove takes the box away, your MEGA folder and login stay
-
-And **eopkg 6** while stable's still on 5. eopkg 6 downloads and installs in parallel, way quicker, but it's only in unstable so far. It's one bundled package, so **Try eopkg 6** swaps just eopkg and the rest of your box stays on stable. The download gets checked against the unstable index before it goes in. **Back to eopkg 5** reinstalls stable's own. LinuxTweaks works the same on both, and the card goes quiet once 6 is in stable
-
-### 🩺 Health
-
-A quick look over the whole PC: failed services, errors, disk space, memory, crashes, SELinux on Fedora or AppArmor on Solus, packages, the kernel, the logs and autostart, each green, orange or red. Where there's a fix the card has a button for it. Known noise that every desktop logs is left out, so are the apps that fall over when you log out, and the disk card only looks at your own drives, never a network share. Crashes say when each one happened. Apps you've since uninstalled (rpm, Flatpak or Nix) don't go on the card at all. **✓ Clear** takes the crashes off the card and they stay off after a reboot, anything new shows up straight away, and **📖 Crash log** keeps everything you cleared for 90 days, for troubleshooting later. **Remove them** on the Autostart card moves dead login entries aside instead of deleting them, and **Put back** brings them back.
-
-**Background extras** (Fedora) lists stuff running all day that LinuxTweaks or KDE already does: dnf-makecache refreshing every 3 hours when LinuxTweaks checks every 30 minutes, Discover's update notifier checking at login too, abrt catching every crash DrKonqi already catches, and PCP if someone put it there. Only what's really on your PC shows up. Each one says why it's there and what you'd lose, with **Switch off**, **Keep it** and **Undo**. Switch off only stops it, nothing gets removed. Whatever LinuxTweaks switched off keeps its Undo row for as long as it's still off, and what you kept gets **Ask again**. Found on my own PC when it felt slow.
-
-**Firmware**, **Wake from sleep** and **Clock** (both builds). Firmware shows the updates fwupd has for your BIOS, drives and docks, with **Update in a terminal**. Wake from sleep lists every USB thing that can wake the PC, and one button makes it keyboard and mouse only, handy when a controller or a dongle keeps waking it up. **Let everything wake it again** puts it back. Clock goes orange when time sync is off, **Turn it on** fixes it.
-
-On both builds it also spots **KMail** when you've never set up mail. KMail comes with Fedora KDE and Solus Plasma, and its 6 mail agents start with Akonadi at every login anyway. On my PC and a mate's they locked Akonadi up at login and froze the panel. **Remove KMail…** is the one row that removes a package: it shows what dnf or eopkg would take out first, KOrganizer and your calendars stay, and it won't go ahead if they wouldn't. **Put it back** installs it again.
-
-**📋 Report…** puts it all in plain text, worst first, with the real error lines behind the red and orange cards. Copy it into a message or save it, nothing leaves the PC unless you send it. Brian's idea, thanks Brian.
-
-### 📊 Usage sharing, only if you say yes
-
-A day after you update, a popup asks if you'll send me a tiny anonymous hello once a week, so I can see which versions and distros people run and what to fix next. **No thanks** or closing it means it never asks again and nothing is ever sent.
-
-| Sent once a week | Never sent |
-|---|---|
-| LinuxTweaks version | Your name, hostname or machine id |
-| Distro and release | Your IP, the server doesn't keep it |
-| Desktop and graphics make | Package lists, files or logs |
-| Roughly how long it's been installed | Anything else |
-| How many update checks worked or failed | |
-| The country and state, worked out from the connection | Your city or internet provider |
-
-Two more tick boxes, each its own yes. People who said yes before get asked about them once:
-
-| About this PC | What LinuxTweaks does here |
-|---|---|
-| Graphics driver (i915, amdgpu, nouveau, nvidia 615...) | The names of my switches you've got on |
-| Laptop or desktop, Intel or AMD and a thread count | Which Health cards aren't green |
-| RAM rounded up, NVMe, SSD or HDD, the file system | |
-| UEFI or BIOS, Secure Boot, kernel series, Wayland or X11, swap | |
-
-No exact CPU or card model, no PC make, model or serial, no exact RAM or disk sizes. It tells me who the GPU tab and the egl switch are really for, who's on 8 GB, what nobody uses and what goes wrong most.
-
-**Show me** in the popup has the exact line that goes out. The 📊 card under Settings shows what went out last, each bit on its own little card, and when the next one goes. Change your mind any time with **Share anonymous usage, once a week** in Settings. A thank you pops up for 10 seconds after each one. When LinuxTweaks or your distro updates, it tells my server the new version straight away and that week's hello gets changed, no new one, so the numbers match what's out. There's no id for your PC in it, the same idea as Fedora's own countme. How it works is on the [sources page](SOURCES-FEDORA.md#-usage-sharing-only-if-you-say-yes).
+| 🫟 **[Updates](docs/updates.md)** | DNF (Fedora) or eopkg (Solus) and Flatpak in one place, security fixes marked, installs when you say so |
+| 💽 **[Drives](docs/drives.md)** | I/O scheduler and read-ahead per drive, kept after a reboot |
+| 🧠 **[Memory](docs/memory.md)** | zram, swappiness, a few desktop tweaks and Browser in RAM, explained in plain words |
+| 🌐 **[Network](docs/network.md)** | BBR, bigger buffers, CAKE, Wi-Fi power saving, IPv6, network shares |
+| 🐧 **[Kernels](docs/kernels.md)** | Pick the default kernel, remove old ones safely |
+| 🎮 **[GPU](docs/gpu.md)** | Fedora: where the NVIDIA driver comes from, the right branch for your card, and the tweaks Solus ships. All 3 with NVIDIA: the VRAM limit |
+| 📦 **[Boxes](docs/boxes.md)** | Fedora, Debian or Arch in a box with distrobox. On Fedora, LumineCapture for screenshots with OCR too |
+| ❄️ **[Nix](docs/nix.md)** | The Nix package manager next to yours: install a program for good, or try it without installing |
+| 🧩 **[Extras](docs/extras.md)** | Fixes and apps for one job each. WPS Office's crashing cloud helper, samba sharing on Fedora and AerynOS, and on Solus LumineCapture, MEGAsync and eopkg 6 |
+| 🩺 **[Health](docs/health.md)** | A quick look over the whole PC, with a fix button where there is one, and a report you can send |
 
 ### What it doesn't do
 
@@ -309,167 +183,14 @@ Every `.stone` has a `.asc` next to it, signed with the same key as the RPMs. Ne
 | **Uninstall** | **About → Uninstall…**, or `sudo dnf remove linuxtweaks-updater` | **About → Uninstall…**, it clears your settings first |
 | **Changelog** | **What's new**, or `rpm -q --changelog linuxtweaks-updater` | **What's new**, or `less /usr/share/doc/linuxtweaks-updater/CHANGELOG` |
 
-Uninstalling takes the app, its timers, the menu launcher and its settings. Your installed packages stay as they are, and so do the tweaks you made. They're your system settings, not part of the app. To undo one by hand, see [Undo a tweak](#undo-a-tweak).
+Uninstalling takes the app, its timers, the menu launcher and its settings. Your installed packages stay as they are, and so do the tweaks you made. They're your system settings, not part of the app. To undo one by hand, see [Undo a tweak](docs/troubleshooting.md#undo-a-tweak).
 
-## Using it
+## 📖 The wiki
 
-**Left click** the tray icon for the LinuxTweaks window, click again to close it. Drag it to any size, the tabs scroll when they don't fit, and the scrollbar always shows so you know there's more. Top right on every tab: **What's new**, **Logs** and **About**, which has **Check for LinuxTweaks updates** and the full guide under **Help**. Dots spin next to the name while anything is busy.
+Everything else, one page per tab, with what's different on each distro and what I read to build it:
 
-| Tab | What's in it |
-|---|---|
-| **🫟 Updates** | What's waiting with Install updates…, See them and Check now. Reboot needed or not. 🧹 Not needed any more when there's something to tidy: packages nothing needs, Flatpak runtimes nothing uses and old pinned ones, with Remove them. Settings: check every, popups, weekly maintenance, keep logs up to, share anonymous usage, and the 📊 card with what went out last. Closing Available updates brings you back here |
-| **💽 Drives** | A card per drive: scheduler and read-ahead dropdowns, 🔒 *kept at boot* when your pick is saved. Scheduler info explains each one |
-| **🧠 Memory** | What zram and swappiness are now, change them, Recommended for this pc, What these mean. Desktop tweaks switches under it |
-| **🌐 Network** | Your connection right now, switches for BBR, buffers, CAKE, Wi-Fi power saving, IPv6 and network shares |
-| **🐧 Kernels** | Every kernel, Show which one boots, Boot by default, Remove, and on Fedora which new kernels take over. Under them the CPU scheduler: scx scheduler and mode, Apply, Keep it after a reboot, Back to the default |
-| **🎮 GPU** | Fedora: where the driver comes from, the branch, multimedia, and the tweaks with Apply all tweaks. All 3 with NVIDIA: NVIDIA VRAM limit, its switch, the list, on the GPU right now with + Add, Apply |
-| **📦 Boxes** | Distrobox: what's set up, My boxes with their logos and Open terminal, Update, Stop and Delete, New box. On Fedora, Apps like LumineCapture |
-| **❄️ Nix** | Install a program for good or try it without installing, Look it up, what's installed with Remove, Update them, Free up space, and nix-shell with your ~/default.nix. Refreshes by itself, Fix Nix when part of it's missing |
-| **🧩 Extras** | One switch per fix, with what it does and how. WPS Office's cloud helper, samba sharing on Fedora and AerynOS, and on Solus LumineCapture, MEGAsync and eopkg 6 |
-| **🩺 Health** | Fourteen checks on cards (the newest are Firmware, Wake from sleep and Clock), Check again, Count from now, 📋 Report…, and a fix button where there is one |
-
-**Right click** the tray icon for the short menu, each line has its own little Nord icon:
-
-| Menu item | What it does |
-|---|---|
-| **Status line** | Updates waiting or up to date, and the security fixes |
-| **Reboot now** | Only there when an update needs a reboot |
-| **Install 7 updates…** | Only there when something's waiting, with the count. Opens Available updates, pick Install all, DNF (or eopkg) only or Flatpak only |
-| **Check for updates** | Checks right now with a fresh list, you always get a popup with the answer |
-| **Settings…** | The LinuxTweaks window, same as a left click on the icon |
-| **Exit** | Closes the tray until you log in again |
-
-### From the terminal
-
-```bash
-linuxtweaks-updater                     # start the tray, you can close the terminal after
-linuxtweaks-updater --foreground        # start it and keep its output in the terminal
-linuxtweaks-updater-check               # check and list what's waiting
-linuxtweaks-updater-upgrade             # install everything
-linuxtweaks-updater-upgrade --dnf       # DNF only (Fedora)
-linuxtweaks-updater-upgrade --eopkg     # eopkg only (Solus)
-linuxtweaks-updater-upgrade --flatpak   # Flatpak only
-```
-
-### 💽 Why your drive picks go by serial number
-
-Linux names your drives at boot: sda, sdb and so on. Usually in the same order, but not always. A USB disk plugged in at boot, or a cable moved to another port, is enough to shuffle them, and a pick saved for "sda" would land on the wrong drive. A serial number never changes, so your pick stays with that exact drive. Drives without a serial are matched by name.
-
-`adios` only exists on CachyOS kernels. Boot another kernel and that drive keeps the kernel's own pick for that boot.
-
-If a tuned profile sets read-ahead (Fedora's throughput-performance does), tuned applies it at boot after mine and wins. The Drives tab tells you when that's the case.
-
-### 🌐 About CAKE and bufferbloat
-
-CAKE on your PC keeps the flows it sends fair, so one big upload doesn't make calls lag. It's unlimited, it never caps your speed. The real fix for lag while downloading is SQM on the router, CAKE set to your real internet speed, if your router has it. A speed cap on the PC itself also slows your LAN and NAS copies, so I don't put one there.
-
-### Undo a tweak
-
-Turning a switch off in the app is the easy way. By hand, delete the file and reboot:
-
-| Tweak | File |
-|---|---|
-| Drive schedulers and read-ahead | `/etc/udev/rules.d/99-linuxtweaks-io-schedulers.rules` |
-| zram size and compression | `/etc/systemd/zram-generator.conf` (a `.bak` copy of your old one sits next to it) |
-| Swappiness and memory | `/etc/sysctl.d/99-zz-memtune.conf` |
-| Network and Desktop tweaks | `/etc/sysctl.d/99-zz-desktop-performance.conf` |
-| No freeze when RAM runs out | `/etc/tmpfiles.d/linuxtweaks-mglru.conf` |
-| Browser in RAM | no file, the profile is `<profile>` (a link) and `<profile>.disk`. Flick it off, or with the browser closed: `rm <profile> && mv <profile>.disk <profile>`, then `systemctl --user disable --now linuxtweaks-updater-browser-ram@firefox.service linuxtweaks-updater-browser-ram-save@firefox.timer` |
-| CAKE | `/etc/NetworkManager/dispatcher.d/90-cake` |
-| Drop network shares | `/etc/NetworkManager/dispatcher.d/50-linuxtweaks-netmounts` (and its link in `pre-down.d`), short timeouts on sshfs lines in `/etc/fstab`, your old one is `/etc/fstab.bak-linuxtweaks` |
-| Keep Wi-Fi awake | `/etc/NetworkManager/conf.d/wifi-powersave-off.conf` |
-| Keep logs up to | `/etc/systemd/journald.conf.d/10-size.conf` |
-| Quick reboot | `~/.config/systemd/user/plasma-plasmashell.service.d/10-stop-timeout.conf`, delete it and run `systemctl --user daemon-reload` |
-| CPU scheduler kept after a reboot | `/etc/scx_loader/config.toml` |
-| Extra DNS for boxes | `/etc/systemd/resolved.conf.d/90-linuxtweaks-dns.conf`, then `sudo systemctl restart systemd-resolved` |
-| WPS Office's cloud helper | `linuxtweaks-wps-mask-boot.service` and `linuxtweaks-wps-mask.path` in `/etc/systemd/system`, `sudo systemctl disable --now` them first |
-| Samba sharing (Fedora, AerynOS) | what it turned on is listed in `/etc/samba/.lt-samba-setup`. Switch it off in Extras first |
-| Background extras (Fedora) | Undo on the Health card. By hand: `sudo systemctl enable --now dnf-makecache.timer` (or `abrtd`, `pmcd`), and delete `~/.config/autostart/org.kde.discover.notifier.desktop` for Discover's notifier. KMail, on both: Put it back on the card, or `sudo dnf install kmail kontact` / `sudo eopkg it kmail kontact` |
-| Wake from sleep | **Let everything wake it again** on the Health card. By hand: `sudo rm /etc/udev/rules.d/90-linuxtweaks-wake.rules` and reboot |
-| NVIDIA VRAM limit | `/etc/nvidia/nvidia-application-profiles-rc.d/linuxtweaks-vram-limit`, delete it and restart the apps |
-| GPU tweaks (Fedora) | `/etc/modprobe.d/linuxtweaks-nvidia.conf`, and `preempt=full` / `transparent_hugepage=always` come off with `sudo grubby --update-kernel=ALL --remove-args="preempt transparent_hugepage"` |
-
-The same files on Fedora and Solus.
-
-Check what each drive uses with `grep "" /sys/block/*/queue/scheduler`, the one in `[brackets]` is in use.
-
-## How it works
-
-1. **Timer.** `linuxtweaks-updater-check.timer` is a user timer, it runs the check as you. It skips its turn when nobody's logged in to a desktop on that account, Check for updates always goes ahead
-2. **Check.** Fedora: `dnf check-update`, `dnf advisory` for the security fixes and `dnf needs-restarting` for a reboot. Solus: the eopkg repo index and install database, read as you. Then `flatpak remote-ls --updates`. No root needed. A list older than an hour gets downloaded again, Check for updates always gets a fresh one
-3. **State.** The results go in `~/.local/state/linuxtweaks-updater/`
-4. **Tray.** Watches that folder and redraws the icon, tooltip and window. It hears from systemd when the PC wakes up, and from NetworkManager the second the internet's back, and checks again straight away. Every 30 seconds it takes a tiny look for a new LinuxTweaks
-5. **Upgrade.** The popup opens Available updates, and you start the install window from there. dnf or eopkg runs as root through a small helper and one polkit password box, Flatpak runs as you. Both run in a pretend terminal (`linuxtweaks-updater-pty`) so their progress bars move live, and the window redraws them in place. With the tray closed, clicking the popup starts it first
-6. **Updating itself.** Fedora: About checks my GitHub folder, and the RPM is checked against my key twice, once by the app in a keyring of its own and once by the root helper, before dnf installs it. Solus: About checks my GitHub folder and the eopkg's `.asc` signature is checked with `gpgv` against my key only, before eopkg installs it
-7. **A clean start.** Every install or upgrade clears a snooze, popup clicks nobody picked up and Health's Count from now. Your settings stay
-8. **Tweaks.** Every tab that changes something has its own small root helper in `/usr/lib/linuxtweaks-updater/bin/` (`/usr/lib64/` on Solus) and its own polkit password box. Each helper does only its job and refuses anything it didn't expect
-9. **Maintenance.** `linuxtweaks-updater-maintenance.timer` is a system timer that runs as root once a week, only if you switched it on
-10. **Usage hello.** Only if you said yes: once a week, from the tray, one small POST to my Cloudflare Worker, and one more when LinuxTweaks or the distro moves up that changes the week's hello. What went out is saved in your state folder for the Settings card
-
-Everything I read and leaned on to build it is on its own pages: **[Sources and references](SOURCES.md)**, split into [Fedora](SOURCES-FEDORA.md), [Solus](SOURCES-SOLUS.md) and [AerynOS](SOURCES-AERYNOS.md).
-
-## 🛠️ Troubleshooting
-
-<details>
-<summary><b>No tray icon?</b></summary>
-
-```bash
-linuxtweaks-updater
-```
-It tells you if it just started or was already running. To see what it prints while it runs:
-```bash
-linuxtweaks-updater --foreground
-```
-</details>
-
-<details>
-<summary><b>Checks not running?</b></summary>
-
-```bash
-systemctl --user --no-pager status linuxtweaks-updater-check.timer
-journalctl --user --no-pager -u linuxtweaks-updater-check.service
-```
-</details>
-
-<details>
-<summary><b>Weekly maintenance not running?</b></summary>
-
-It's a system timer, so no `--user`:
-```bash
-systemctl --no-pager status linuxtweaks-updater-maintenance.timer
-```
-</details>
-
-<details>
-<summary><b>Want to see everything it did?</b></summary>
-
-**Logs** in the window, or check by hand:
-```bash
-linuxtweaks-updater-check
-```
-</details>
-
-<details>
-<summary><b>Says no internet, but I'm online?</b></summary>
-
-It goes by NetworkManager. Online for real is State 70, check yours:
-```bash
-nmcli networking connectivity
-```
-`full` is online. `limited` or `portal` means NetworkManager can't reach the internet from here, a hotel or cafe login page does that. Log in there and it checks by itself.
-</details>
-
-<details>
-<summary><b>A change says "the password box was cancelled"</b></summary>
-
-Nothing changed. Try again and type your password. It's remembered for about 5 minutes after.
-</details>
-
-<details>
-<summary><b>Memory won't restart zram</b></summary>
-
-What's in swap wouldn't fit in your free RAM. Close a few big apps, or change it right after a reboot. Swappiness on its own always works.
-</details>
+- [🫟 Updates](docs/updates.md) · [💽 Drives](docs/drives.md) · [🧠 Memory](docs/memory.md) · [🌐 Network](docs/network.md) · [🐧 Kernels](docs/kernels.md) · [🎮 GPU](docs/gpu.md) · [📦 Boxes](docs/boxes.md) · [❄️ Nix](docs/nix.md) · [🧩 Extras](docs/extras.md) · [🩺 Health](docs/health.md) · [📊 Usage sharing](docs/usage-sharing.md) · [⚙️ Under the hood](docs/under-the-hood.md) · [🛠️ Troubleshooting](docs/troubleshooting.md)
+- Each distro's own stuff: [🎩 Fedora](docs/fedora.md) · [🌀 Solus](docs/solus.md) · [🪨 AerynOS](docs/aerynos.md)
 
 ## Built for
 
