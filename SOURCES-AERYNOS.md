@@ -292,7 +292,7 @@ bootctl status 2>/dev/null | head -20      # what systemd-boot is doing
 
 Things I found on the box itself, AerynOS 2026.08 with moss 0.26.8:
 
-- **sched_ext** starts lavd in auto, not flash like Solus. `/usr/share/defaults/scx_loader/config.toml` says so
+- **sched_ext** starts lavd in auto, not flash like Solus. `/usr/share/defaults/scx_loader/config.toml` says so. The loader can list schedulers you haven't got, the card hides those now
 - **The clock** syncs with ntpd-rs, not chrony or timesyncd. `/usr/lib/systemd/system-preset/98-ntpd-rs.preset`. Health knows that now
 - **No AppArmor.** It isn't in `/sys/kernel/security/lsm`, so Health doesn't go looking for it
 - **No security list.** AerynOS has no advisories in its index yet, so there's no Security card

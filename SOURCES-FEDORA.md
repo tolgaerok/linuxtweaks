@@ -886,11 +886,14 @@ What Apply runs, as root through my helper:
 scxctl switch --sched lavd --mode gaming || scxctl start --sched lavd --mode gaming
 ```
 
+The dropdown only shows the schedulers you've actually got. `scxctl list` names every one the loader knows about, even ones that aren't on your pc. On 9 Dec aeryn had 8 like that and picking one just failed.
+
 ### Try it yourself
 
 ```bash
 scxctl get                       # what's running now
-scxctl list                      # what you could pick
+scxctl list                      # what scx_loader knows, not all of them may be installed
+ls /usr/bin/scx_*                # the ones you've actually got
 cat /sys/kernel/sched_ext/state  # enabled means a sched_ext scheduler is in charge
 cat /etc/scx_loader/config.toml  # what starts at boot, if you kept one
 ```
