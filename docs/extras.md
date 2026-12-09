@@ -8,7 +8,7 @@ Fixes for one app or one problem, each with its own switch, and off always puts 
 
 On Fedora there's **Samba sharing** too. One switch shares this PC so Windows and Dolphin's Network can see it: samba, wsdd, the firewall, the usershares group so Dolphin's Share tab works, and SELinux labels in your home put back (files written from another distro on the same disk come up unlabeled and samba can't touch them). It shows a ✓ or ✗ for each bit, **Fix these** sorts the ✗ ones in one password box, and **Samba password…** sets the password other PCs log in with. Off only takes back what it turned on.
 
-AerynOS has the same card. AerynOS ships samba with no services and no wsdd, so the switch writes its own `smb.conf` and services, gets wsdd from its GitHub (checked against a fixed sha256) so Windows sees you, and adds **Share on network** to the right click menu on folders in Dolphin. If firewalld is on, it opens it for samba.
+Solus and AerynOS have the same card. On Solus the package already does most of it, the card also lets Tailscale PCs in. AerynOS AerynOS ships samba with no services and no wsdd, so the switch writes its own `smb.conf` and services, gets wsdd from its GitHub (checked against a fixed sha256) so Windows sees you, and adds **Share on network** to the right click menu on folders in Dolphin. If firewalld is on, it opens it for samba.
 
 On Solus, Extras has two apps as well:
 
@@ -94,6 +94,28 @@ On the 🧩 Extras tab. Swaps just eopkg for unstable's eopkg 6 while stable's s
 ```bash
 eopkg --version          # 6.x after Try, 5.x after Back
 eopkg history | head -20 # the swap shows up here
+```
+
+### 🗂️ Samba sharing card (9 Dec)
+Extras tab. Solus's own samba package already does most of it: the config, the `sambashares` group and the usershare folder. The card installs what's missing, puts you in `sambashares`, starts smb, nmb, wsdd and avahi, and opens the ports in firewalld or ufw if you've got one (on or off). Solus's stock `hosts allow` only lets the lan in, so Tailscale PCs and even `smb://yourpc.local/` from your own Dolphin got turned away (avahi hands out the Tailscale address). If you haven't got an `/etc/samba/smb.conf` the card writes one that adds Tailscale. Off only takes back what it did.
+
+| Source | What it says |
+|---|---|
+| [Solus help, samba](https://help.getsol.us/docs/user/software/networking/samba) | `systemctl enable --now smb` and `wsdd`, your own settings go in /etc/samba/smb.conf |
+| [getsolus/packages, samba](https://github.com/getsolus/packages/tree/main/packages/s/samba) | smb.conf.solus, sysusers makes `sambashares`, tmpfiles makes /var/lib/samba/usershare 1770 |
+| [getsolus/packages, kdsoap-ws-discovery-client](https://github.com/getsolus/packages/tree/main/packages/k/kdsoap-ws-discovery-client) | what Dolphin's Network uses to find Windows PCs |
+| [getsolus/packages, nss-mdns](https://github.com/getsolus/packages/tree/main/packages/n/nss-mdns) | so `name.local` works |
+| [kio-extras smb CMakeLists](https://invent.kde.org/network/kio-extras/-/raw/master/smb/CMakeLists.txt) | smb:/ needs KDSoapWSDiscoveryClient and KDNSSD |
+| [smb.conf(5)](https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html) | `hosts allow` in [global] counts for every share |
+| [Tailscale 100.x addresses](https://tailscale.com/kb/1015/100.x-addresses) | Tailscale is 100.64.0.0/10 |
+| [Tailscale IPv6](https://tailscale.com/kb/1033/ip-and-dns-addresses) | and fd7a:115c:a1e0::/48 |
+
+#### Try it yourself
+```bash
+testparm -s --parameter-name="hosts allow"
+systemctl is-active smb nmb wsdd avahi-daemon
+sudo smbpasswd -a $USER
+smbclient -L localhost -U $USER
 ```
 
 ### ⚡ Quick reboot
