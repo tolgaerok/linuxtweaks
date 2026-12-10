@@ -1,5 +1,5 @@
 Name:           linuxtweaks-updater
-Version:        8.2.108
+Version:        8.2.109
 Release:        1%{?dist}
 Summary:       🛡️ Tolga's personal System tray for 📦 dnf/flatpak updates
 License:        GPL-3.0-or-later
@@ -354,6 +354,11 @@ if [ "$1" -eq 0 ]; then
 fi
 
 %changelog
+* Thu Dec 10 2026 Tolga Erok <kingtolga@gmail.com> - 8.2.109-1
+- scx card has a blurb for every scheduler now
+- header says Fedora, Nobara, Ultramarine etc on its own
+- What's new, Logs and About are clickable badges now
+
 * Wed Dec 09 2026 Tolga Erok <kingtolga@gmail.com> - 8.2.108-1
 - cpu scheduler list only shows the ones you've actually got
 
