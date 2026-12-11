@@ -6,7 +6,7 @@
 
 Every installed kernel, which one you're running and which one boots by default. Make another one the default and remove old ones safely. On Fedora that's grubby, and you can pick which new kernels take over when they install, so a Fedora kernel update doesn't push out your CachyOS one. On Solus it's clr-boot-manager with its `current` and `lts` kernels.
 
-Under them, **⚡ CPU scheduler (sched_ext)**: pick an scx scheduler and a mode from dropdowns, like a drive's scheduler in Drives. Each one says what it's good for, ★ says what suits this PC (lavd on a laptop, flash on a desktop), and **Keep it after a reboot** decides if it's just for now or saved. Only the ones you've actually got show up, scx_loader can know more than scx-scheds ships. **flash** in auto is the Solus default. It needs `scx-scheds` and `scx-tools`. Solus has them, on Fedora they come from the CachyOS addons COPR (`sudo dnf copr enable bieszczaders/kernel-cachyos-addons`). From my scx-picker.sh.
+Under them, **⚡ CPU scheduler (sched_ext)**: pick an scx scheduler and a mode from dropdowns, like a drive's scheduler in Drives. Each one says what it's good for, ★ says what suits this PC (lavd on a laptop, flash on a desktop), and **Keep it after a reboot** decides if it's just for now or saved. Only the ones you've actually got show up, scx_loader can know more than scx-scheds ships. **flash** in auto is the Solus default. It needs `scx-scheds` and `scx-tools`. Solus has them, on Fedora they come from the CachyOS addons COPR (`sudo dnf copr enable bieszczaders/kernel-cachyos-addons`). On Fedora the card has a button for that: **Install what it needs** when they're missing, **Reinstall / check packages** when they're there. It opens a window with the steps and dnf's own output as it runs, green at the end or red with the reason. On Ultramarine it uses Terra instead of the COPR. From my scx-picker.sh.
 
 On aerynOS, the **States** card lists your moss states. **Name it** gives a state a name you'll remember (for example "before the printing fix"), and the name shows on its row. Names are kept in `~/.config/aeryn-states/labels.txt`, moss never sees them. When **Tidy old states** removes states, their names go too.
 
@@ -52,12 +52,25 @@ Linux 6.12 and up can swap the CPU scheduler for a BPF one while the PC runs, an
 | [sched-ext/scx](https://github.com/sched-ext/scx) | The schedulers themselves, what each is for, and scx_loader with its `scxctl` |
 | [sched-ext/scx-loader](https://github.com/sched-ext/scx-loader) | scx_loader and `scxctl`, what the card talks to. `scxctl get` says it three ways (`cmd_get` in crates/scxctl): in a mode, with its own defaults, or with arguments. The card reads all three |
 | [CachyOS addons COPR](https://copr.fedorainfracloud.org/coprs/bieszczaders/kernel-cachyos-addons/) | Fedora hasn't packaged the schedulers, `scx-scheds` and `scx-tools` come from here |
+| [CachyOS wiki: sched_ext](https://wiki.cachyos.org/configuration/sched-ext/) | `scx-tools` has scx_loader and `scxctl`, turn it on with `systemctl enable --now scx_loader.service`, and the old scx.service must not run next to it |
+| [Terra: scx-tools spec](https://github.com/terrapkg/packages/blob/frawhide/anda/system/scx-tools/stable/scx-tools.spec) | Ultramarine has Terra on, and it carries `scx-tools` and `scx-scheds` (`-nightly` names, not `-git`). They need each other, which is why the button doesn't add the COPR there |
+| [Terra: scx-scheds spec](https://github.com/terrapkg/packages/blob/frawhide/anda/system/scx-scheds/stable/scx-scheds.spec) | Shows `/usr/bin/scxtui`, the file Terra and the COPR both ship, that's what broke the 25 Nov upgrade. Fedora's button keeps Terra's `scx-*` out for that run |
+| [Ultramarine release spec](https://github.com/Ultramarine-Linux/release/blob/main/ultramarine-release.spec) | `ID=ultramarine` and `ID_LIKE=fedora` in os-release, that's how the helper knows which one it's on |
 | [Steam Deck and lavd](https://github.com/sched-ext/scx/tree/main/scheds/rust/scx_lavd) | Why lavd is the one for games and laptops |
 
 What Apply runs, as root through my helper:
 
 ```bash
 scxctl switch --sched lavd --mode gaming || scxctl start --sched lavd --mode gaming
+```
+
+The Fedora button runs this as root through my helper (`scx-install`). It stops if the kernel has no `CONFIG_SCHED_CLASS_EXT`, adds the COPR if it's off, installs only what's missing (the `-git` ones count as installed), then turns scx_loader on. Reinstall also puts the scx packages that are there back:
+
+```bash
+grep CONFIG_SCHED_CLASS_EXT /boot/config-$(uname -r)
+sudo dnf copr enable bieszczaders/kernel-cachyos-addons
+sudo dnf install --setopt='terra.excludepkgs=scx-*' scx-tools scx-scheds
+sudo systemctl enable --now scx_loader.service
 ```
 
 The dropdown only shows the schedulers you've actually got. `scxctl list` names every one the loader knows about, even ones that aren't on your pc. On 9 Dec aeryn had 8 like that and picking one just failed.
