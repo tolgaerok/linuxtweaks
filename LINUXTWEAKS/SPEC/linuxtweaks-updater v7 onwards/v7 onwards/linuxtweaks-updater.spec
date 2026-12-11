@@ -1,5 +1,5 @@
 Name:           linuxtweaks-updater
-Version:        8.2.109
+Version:        8.2.110
 Release:        1%{?dist}
 Summary:       🛡️ Tolga's personal System tray for 📦 dnf/flatpak updates
 License:        GPL-3.0-or-later
@@ -354,6 +354,10 @@ if [ "$1" -eq 0 ]; then
 fi
 
 %changelog
+* Fri Dec 11 2026 Tolga Erok <kingtolga@gmail.com> - 8.2.110-1
+- ibus portal failing on KDE isn't called a problem any more
+- scx card has a button to install what it needs
+
 * Thu Dec 10 2026 Tolga Erok <kingtolga@gmail.com> - 8.2.109-1
 - scx card has a blurb for every scheduler now
 - header says Fedora, Nobara, Ultramarine etc on its own
