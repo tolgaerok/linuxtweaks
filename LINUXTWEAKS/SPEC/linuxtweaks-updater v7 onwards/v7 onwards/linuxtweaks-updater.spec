@@ -1,5 +1,5 @@
 Name:           linuxtweaks-updater
-Version:        8.2.112
+Version:        8.2.113
 Release:        1%{?dist}
 Summary:       🛡️ Tolga's personal System tray for 📦 dnf/flatpak updates
 License:        GPL-3.0-or-later
@@ -256,6 +256,12 @@ if [ -f "$r" ] && grep -q 'ATTR{queue/scheduler}' "$r" && ! grep -q 'PROGRAM=="/
 	sed -i -E 's#, ATTR\{queue/scheduler\}="([a-z][a-z0-9-]*)"#, PROGRAM=="/usr/bin/grep -qw \1 /sys/block/%%k/queue/scheduler", ATTR{queue/scheduler}="\1"#' "$r"
 	udevadm control --reload >/dev/null 2>&1 || :
 fi
+# the grep skips the whole line, so the read-ahead went with it when the kernel
+# didn't have the scheduler. give the read-ahead its own line
+if [ -f "$r" ] && grep -q 'PROGRAM==.*ATTR{queue/read_ahead_kb}' "$r"; then
+	sed -i -E 's#^(.*), (PROGRAM==.*), (ATTR\{queue/read_ahead_kb\}="[0-9]+")$#\1, \2\n\1, \3#' "$r"
+	udevadm control --reload >/dev/null 2>&1 || :
+fi
 for run in /run/user/[0-9]*; do
 	user=$(id -nu "${run##*/}" 2>/dev/null) || continue
 	timeout 10 systemctl --user -M "$user@" stop %{name}-maintenance.timer >/dev/null 2>&1
@@ -354,6 +360,10 @@ if [ "$1" -eq 0 ]; then
 fi
 
 %changelog
+* Sat Dec 12 2026 Tolga Erok <kingtolga@gmail.com> - 8.2.113-1
+- read-ahead sticks now even if the kernel doesn't have your scheduler
+- scx card only suggests one you've got
+
 * Fri Dec 11 2026 Tolga Erok <kingtolga@gmail.com> - 8.2.112-1
 - scx window shows what it's installing / checking
 
