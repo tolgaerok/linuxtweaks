@@ -1,5 +1,5 @@
 Name:           linuxtweaks-updater
-Version:        8.2.114
+Version:        8.2.116
 Release:        1%{?dist}
 Summary:       🛡️ Tolga's personal System tray for 📦 dnf/flatpak updates
 License:        GPL-3.0-or-later
@@ -360,6 +360,12 @@ if [ "$1" -eq 0 ]; then
 fi
 
 %changelog
+* Wed Dec 16 2026 Tolga Erok <kingtolga@gmail.com> - 8.2.116-1
+- new gui design, the tabs are a sidebar on the left now
+- Updates and Health on top, the rest grouped under System, Hardware and Software
+- update count shows next to Updates in the sidebar
+- browser in ram waits a minute after wake before saving
+
 * Sat Dec 12 2026 Tolga Erok <kingtolga@gmail.com> - 8.2.115-1
 - wifi cards named wlan0 show up in the Network tab now
 
