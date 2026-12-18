@@ -57,7 +57,7 @@ It runs on **Fedora** and on **Solus**. Same app, same tabs, same look. Undernea
 
 ## What it does
 
-**LinuxTweaks** sits in your system tray. Left click it for the window, every part is its own tab. The little **Fedora** or **Solus** tag next to the name tells you which build you've got, it's in About and the new version popup too.
+**LinuxTweaks** sits in your system tray. Left click it for the window. The tabs are a menu down the left side, in cards: Updates and Health on top, then System, Hardware and Software. The update count shows next to Updates. The little **Fedora** or **Solus** tag next to the name tells you which build you've got, it's in About and the new version popup too.
 
 | Tab | In short |
 |---|---|

@@ -66,7 +66,7 @@ What's in swap wouldn't fit in your free RAM. Close a few big apps, or change it
 </details>
 
 ## Using it
-**Left click** the tray icon for the LinuxTweaks window, click again to close it. Drag it to any size, the tabs scroll when they don't fit, and the scrollbar always shows so you know there's more. Top right on every tab: **What's new**, **Logs** and **About**, which has **Check for LinuxTweaks updates** and the full guide under **Help**. Dots spin next to the name while anything is busy.
+**Left click** the tray icon for the LinuxTweaks window, click again to close it. Drag it to any size, the side menu scrolls when it doesn't fit. Top right on every tab: **What's new**, **Logs** and **About**, which has **Check for LinuxTweaks updates** and the full guide under **Help**. Dots spin next to the name while anything is busy.
 
 | Tab | What's in it |
 |---|---|

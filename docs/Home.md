@@ -8,6 +8,8 @@ One page per tab. Each one says what it does, what's different on Fedora, Solus 
 
 ## The tabs
 
+They're the menu down the left side of the window, one card per group. Updates and Health are on top, the rest sit under System, Hardware and Software.
+
 - [🫟 Updates](updates.md)
 - [💽 Drives](drives.md)
 - [🧠 Memory](memory.md)
