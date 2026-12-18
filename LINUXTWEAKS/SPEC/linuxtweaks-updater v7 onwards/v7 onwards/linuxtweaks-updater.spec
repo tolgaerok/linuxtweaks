@@ -1,5 +1,5 @@
 Name:           linuxtweaks-updater
-Version:        8.2.116
+Version:        9.0.1
 Release:        1%{?dist}
 Summary:       🛡️ Tolga's personal System tray for 📦 dnf/flatpak updates
 License:        GPL-3.0-or-later
@@ -360,6 +360,9 @@ if [ "$1" -eq 0 ]; then
 fi
 
 %changelog
+* Fri Dec 18 2026 Tolga Erok <kingtolga@gmail.com> - 9.0.1-1
+- title and side menu are in cards now
+
 * Wed Dec 16 2026 Tolga Erok <kingtolga@gmail.com> - 8.2.116-1
 - new gui design, the tabs are a sidebar on the left now
 - Updates and Health on top, the rest grouped under System, Hardware and Software
