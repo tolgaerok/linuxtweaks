@@ -17,6 +17,8 @@ On Solus, Extras has two apps as well:
 
 And **eopkg 6** while stable's still on 5. eopkg 6 downloads and installs in parallel, way quicker, but it's only in unstable so far. It's one bundled package, so **Try eopkg 6** swaps just eopkg and the rest of your box stays on stable. The download gets checked against the unstable index before it goes in. **Back to eopkg 5** reinstalls stable's own. LinuxTweaks works the same on both, and the card goes quiet once 6 is in stable
 
+All three have a **Package list backup** card, like the one in Mint. **Export…** saves what you installed yourself, your flatpaks and the extra repos to one text file. On a new box **Import…** reads it, shows what's missing and you tick what goes on. Nothing installs till you press Install. Repos are only warned about, never added, and a file only imports on the same distro it came from. Packages go on in one password box, then the flatpaks.
+
 ## 🎩 On Fedora
 
 ### 🧩 Extras: WPS Office
@@ -35,6 +37,17 @@ flatpak info --show-location com.wps.Office
 findmnt | grep wpscloudsvr                               # masked if it's listed
 systemctl status linuxtweaks-wps-mask.path --no-pager    # the update watcher
 ```
+
+### 📋 Package list backup (18 Dec)
+On the 🧩 Extras tab. The list is `dnf repoquery --userinstalled`, so what you asked for and not the dependencies. dnf5 counts packages with an unknown reason as yours too, so it can run a bit long. Import goes on with `dnf install --skip-unavailable`, after checking each name against `dnf repoquery --available`.
+
+| Source | What I took from it |
+|---|---|
+| [dnf5 repoquery](https://dnf5.readthedocs.io/en/latest/commands/repoquery.8.html) | `--userinstalled` is "not installed as dependencies", `--queryformat` needs the `\n` yourself |
+| [dnf5 install](https://dnf5.readthedocs.io/en/latest/commands/install.8.html) | `--skip-unavailable` skips names no repo has, `--skip-broken` is a different thing |
+| [dnf5 repo](https://dnf5.readthedocs.io/en/latest/commands/repo.8.html) | `repo list --enabled --json` for the repo ids |
+| [Changes from dnf4](https://dnf5.readthedocs.io/en/latest/changes_from_dnf4.7.html) | `history userinstalled` is gone, `repoquery --userinstalled` replaces it |
+| [Flatpak command reference](https://docs.flatpak.org/en/latest/flatpak-command-reference.html) | `list --app --columns=application,origin`, `remotes --columns=name`, `install -y --noninteractive <remote> <app>`, `--user` and `--system` kept apart |
 
 ### 🗂️ Samba sharing (7 Dec)
 On the 🧩 Extras tab. One switch shares the PC: samba, nmb, wsdd, avahi, the firewall, the usershares group for Dolphin's Share tab, `samba_enable_home_dirs`, and `restorecon` on your home. Files another distro on the same disk wrote come up `unlabeled_t` and smbd gets denied on them, that's what broke making folders on my G4.
@@ -74,6 +87,16 @@ Four cards that came out of my own old scripts, same on Fedora and Solus. Health
 | [flatpak-uninstall(1)](https://www.mankier.com/1/flatpak-uninstall) | `--unused` |
 
 ## 🌀 On Solus
+
+### 📋 Package list backup (18 Dec)
+On the 🧩 Extras tab. Solus doesn't hand you a "what I installed" list, so this one is worked out and the card says so. eopkg keeps the names it pulled in as dependencies in `/var/lib/eopkg/info/autoinstalled`, everything not on it counts as yours. That's still about a thousand packages on a normal box (the install's own), so anything another package needs and the `system.base` ones are left out too. Close, not exact. The names and what needs what are read from the files under `/var/lib/eopkg/package`, so it doesn't depend on how eopkg 5 or 6 print their lists. Import goes on with `eopkg install -y` after checking each name is in the repo.
+
+| Source | What I took from it |
+|---|---|
+| [eopkg installdb.py](https://github.com/getsolus/eopkg/blob/main/pisi/db/installdb.py) | the auto installed list, a package not on it is explicit, no reason stored per package |
+| [eopkg listinstalled.py](https://github.com/getsolus/eopkg/blob/main/pisi/cli/listinstalled.py) | `-e` and `-a` split the two, they can't be used together |
+| [eopkg itembyrepo.py](https://github.com/getsolus/eopkg/blob/main/pisi/db/itembyrepo.py) | a name no repo has stops the whole install, so each name is checked first |
+| [Flatpak command reference](https://docs.flatpak.org/en/latest/flatpak-command-reference.html) | same flatpak commands as Fedora |
 
 ### 📦 eopkg 6
 On the 🧩 Extras tab. Swaps just eopkg for unstable's eopkg 6 while stable's still on 5, and back again. `lib/eopkg6.sh` does it.
@@ -127,6 +150,16 @@ Same as on Fedora, see above.
 Same as on Fedora, see above.
 
 ## 🪨 On AerynOS
+
+### 📋 Package list backup (18 Dec)
+Extras tab. `moss pkg list --explicit` is the list, and that's the whole system model, base packages included, so on AerynOS the card says "what's in your system". Import checks each name against `moss pkg list --available` first, because one name moss doesn't know makes the whole `moss pkg add` fail. It goes on as one new state, so you can roll it back. I left `moss state export` and `moss sync --import` alone, the import makes the file the only truth and exports carry `file://` repos from the box they came from.
+
+| Source | What it says |
+|---|---|
+| `moss pkg list --help` | `--explicit` is "explicitly added packages in the system-model", `--installed` and `--available` too |
+| `moss pkg add --dry-run <names>` | one unknown name fails the lot, nothing gets added |
+| [os-tools sync.rs](https://raw.githubusercontent.com/AerynOS/os-tools/main/moss/src/cli/sync.rs) | `--import` only uses the repositories and packages from the file |
+| [Flatpak command reference](https://docs.flatpak.org/en/latest/flatpak-command-reference.html) | same flatpak commands as Fedora |
 
 ### 🗂️ Samba sharing card (7 Dec)
 Extras tab. Checked on the AerynOS desktop (moss 0.26.10) and the recipes:
