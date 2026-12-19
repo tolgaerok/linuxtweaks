@@ -19,6 +19,27 @@ And **eopkg 6** while stable's still on 5. eopkg 6 downloads and installs in par
 
 All three have a **Package list backup** card, like the one in Mint. **Export…** saves what you installed yourself, your flatpaks and the extra repos to one text file. On a new box **Import…** reads it, shows what's missing and you tick what goes on. Nothing installs till you press Install. Repos are only warned about, never added, and a file only imports on the same distro it came from. Packages go on in one password box, then the flatpaks.
 
+All three also have these cards (19 Dec), each with its own switch and off puts it back:
+
+- **Dolphin search and tags**, turns Baloo on at login for your user. Aeryn ships it off, so tags and search go stale
+- **After suspend**, two switches. One wakes the screens on the first tap, one restarts the panel 25 s after a wake once the lock screen is gone, for plasmashell losing its graphics after resume. Small user services, no password
+- **Shut down faster**, stop timeout 5 s for the system and your session, written to `/etc/systemd/system.conf.d` and `user.conf.d`. A service with its own `TimeoutStopSec` keeps it. Shows after a reboot. The second switch gives flatpak-session-helper 1 s in your own `~/.config`
+- **WordCraft**, a paste fix (x11 as well, so the clipboard goes through XWayland), and printers (two small `lp` and `lpstat` wrappers that run the host's). It's not on Flathub, so **Download the launcher** gets the ArtCraft launcher flatpak from its GitHub, asks first (16 MB), and WordCraft installs from inside it. **Install from a file…** takes a .flatpak you already have
+- **virt-manager**, one button. Fedora uses dnf (virt-manager, libvirt-daemon-kvm, libvirt-daemon-config-network, edk2-ovmf, swtpm, virt-viewer), Solus uses eopkg (virt-manager, libvirt, qemu, edk2-ovmf, swtpm, virt-viewer, dnsmasq, iptables) and puts you in the libvirt group, so log out and in once, AerynOS uses moss and it comes in as one new state. Then libvirt's sockets are switched on and the default network is started, on 192.168.123 if the PC already sits on 192.168.122
+
+| Source | What I took from it |
+|---|---|
+| [systemd-system.conf](https://www.freedesktop.org/software/systemd/man/latest/systemd-system.conf.html) | `DefaultTimeoutStopSec=` in a drop-in |
+| [systemd.service](https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html) | a unit's own `TimeoutStopSec=` wins over the default |
+| [logind D-Bus API](https://www.freedesktop.org/software/systemd/man/latest/org.freedesktop.login1.html) | `PrepareForSleep`, what the wake watchers listen for |
+| [KDE bug 525886](https://bugs.kde.org/show_bug.cgi?id=525886) | plasmashell "context is lost" after suspend |
+| [libvirt daemons](https://libvirt.org/daemons.html) | split sockets (virtqemud) against libvirtd.socket |
+| [libvirt network XML](https://libvirt.org/formatnetwork.html) | the default NAT network on 192.168.122 |
+| [Flatpak command reference](https://docs.flatpak.org/en/latest/flatpak-command-reference.html) | `override` for the paste fix, `install --bundle` for the launcher |
+| [Fedora repo metadata](https://dl.fedoraproject.org/pub/fedora/linux/releases/44/Everything/x86_64/os/repodata/) | virt-manager package names checked against it |
+| [Solus libvirt package](https://github.com/getsolus/packages/tree/main/packages/l/libvirt) | libvirtd sockets in its preset, polkit rule for the libvirt group |
+| [ArtCraft WordCraft page](https://getartcraft.com/apps/wordcraft) | where the launcher flatpak comes from |
+
 ## 🎩 On Fedora
 
 ### 🧩 Extras: WPS Office
