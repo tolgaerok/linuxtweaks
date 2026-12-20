@@ -17,7 +17,7 @@ On Solus, Extras has two apps as well:
 
 And **eopkg 6** while stable's still on 5. eopkg 6 downloads and installs in parallel, way quicker, but it's only in unstable so far. It's one bundled package, so **Try eopkg 6** swaps just eopkg and the rest of your box stays on stable. The download gets checked against the unstable index before it goes in. **Back to eopkg 5** reinstalls stable's own. LinuxTweaks works the same on both, and the card goes quiet once 6 is in stable
 
-All three have a **Package list backup** card, like the one in Mint. **Export…** saves what you installed yourself, your flatpaks and the extra repos to one text file. On a new box **Import…** reads it, shows what's missing and you tick what goes on. Nothing installs till you press Install. Repos are only warned about, never added, and a file only imports on the same distro it came from. Packages go on in one password box, then the flatpaks.
+All three have a **Package list backup** card, like the one in Mint. **Export…** saves what you installed yourself, your flatpaks and the extra repos to one text file. On a new box **Import…** reads it, shows what's missing and you tick what goes on. Nothing installs till you press Install. GPU drivers for a card this box hasn't got are greyed out, so an NVIDIA list doesn't drag NVIDIA onto an AMD box. Extra repos with an address come up as unticked rows, tick one and it gets added before the packages, then import again for what that repo brings. A file only imports on the same distro it came from. Packages go on in one password box, then the flatpaks.
 
 All three also have these cards (19 Dec), each with its own switch and off puts it back:
 
@@ -62,6 +62,8 @@ systemctl status linuxtweaks-wps-mask.path --no-pager    # the update watcher
 ### 📋 Package list backup (18 Dec)
 On the 🧩 Extras tab. The list is `dnf repoquery --userinstalled`, so what you asked for and not the dependencies. dnf5 counts packages with an unknown reason as yours too, so it can run a bit long. Import goes on with `dnf install --skip-unavailable`, after checking each name against `dnf repoquery --available`.
 
+Since 9.1.1 (20 Dec) the export also saves your extra repos from `/etc/yum.repos.d` with their address and key, https only, Fedora's own left out. RPM Fusion's http mirrorlist doesn't make it, add that one yourself. Ticked repos go on with `dnf config-manager addrepo` before the packages. The GPU check reads `/sys/bus/pci/devices/*/class` and `vendor`, display cards only (class starts `0x03`), so no lspci. It goes by the package name (nvidia, amdgpu/radeon/rocm, intel-media and the like). If it can't tell what card you've got, nothing gets greyed.
+
 | Source | What I took from it |
 |---|---|
 | [dnf5 repoquery](https://dnf5.readthedocs.io/en/latest/commands/repoquery.8.html) | `--userinstalled` is "not installed as dependencies", `--queryformat` needs the `\n` yourself |
@@ -69,6 +71,12 @@ On the 🧩 Extras tab. The list is `dnf repoquery --userinstalled`, so what you
 | [dnf5 repo](https://dnf5.readthedocs.io/en/latest/commands/repo.8.html) | `repo list --enabled --json` for the repo ids |
 | [Changes from dnf4](https://dnf5.readthedocs.io/en/latest/changes_from_dnf4.7.html) | `history userinstalled` is gone, `repoquery --userinstalled` replaces it |
 | [Flatpak command reference](https://docs.flatpak.org/en/latest/flatpak-command-reference.html) | `list --app --columns=application,origin`, `remotes --columns=name`, `install -y --noninteractive <remote> <app>`, `--user` and `--system` kept apart |
+| [sysfs PCI](https://docs.kernel.org/PCI/sysfs-pci.html) | each device has a `class` and `vendor` file |
+| [pci-ids, class 03](https://admin.pci-ids.ucw.cz/read/PD/03) | 03 is a display controller, the file says `0x030000` so only the first two digits count |
+| [pci-ids, 10de](https://admin.pci-ids.ucw.cz/read/PC/10de), [1002](https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids), [8086](https://admin.pci-ids.ucw.cz/read/PC/8086) | NVIDIA, AMD/ATI and Intel |
+| [dnf5 config-manager](https://dnf5.readthedocs.io/en/latest/dnf5_plugins/config-manager.8.html) | `addrepo --id=<name> --set=key=value`, needs one of baseurl, mirrorlist or metalink, writes to /etc/yum.repos.d |
+| [dnf4 config-manager](https://dnf-plugins-core.readthedocs.io/en/latest/config_manager.html) | dnf4 only has `--add-repo=URL`, no addrepo, so repo import is dnf5 only |
+| [dnf5.conf(5)](https://dnf5.readthedocs.io/en/latest/dnf5.conf.5.html) | baseurl, metalink, mirrorlist and gpgkey are the keys saved from each .repo |
 
 ### 🗂️ Samba sharing (7 Dec)
 On the 🧩 Extras tab. One switch shares the PC: samba, nmb, wsdd, avahi, the firewall, the usershares group for Dolphin's Share tab, `samba_enable_home_dirs`, and `restorecon` on your home. Files another distro on the same disk wrote come up `unlabeled_t` and smbd gets denied on them, that's what broke making folders on my G4.
@@ -112,11 +120,18 @@ Four cards that came out of my own old scripts, same on Fedora and Solus. Health
 ### 📋 Package list backup (18 Dec)
 On the 🧩 Extras tab. Solus doesn't hand you a "what I installed" list, so this one is worked out and the card says so. eopkg keeps the names it pulled in as dependencies in `/var/lib/eopkg/info/autoinstalled`, everything not on it counts as yours. That's still about a thousand packages on a normal box (the install's own), so anything another package needs and the `system.base` ones are left out too. Close, not exact. The names and what needs what are read from the files under `/var/lib/eopkg/package`, so it doesn't depend on how eopkg 5 or 6 print their lists. Import goes on with `eopkg install -y` after checking each name is in the repo.
 
+Since 9.1.1-95 (20 Dec) the export also saves your extra repos from `eopkg list-repo`, and ticked ones go on with `eopkg add-repo <name> <url>` before the packages. Not tried on a real box yet. The GPU check reads `/sys/bus/pci/devices/*/class` and `vendor`, display cards only (class starts `0x03`), so no lspci. It goes by the package name (nvidia, amdgpu/radeon/rocm, intel-media and the like). If it can't tell what card you've got, nothing gets greyed.
+
 | Source | What I took from it |
 |---|---|
 | [eopkg installdb.py](https://github.com/getsolus/eopkg/blob/main/pisi/db/installdb.py) | the auto installed list, a package not on it is explicit, no reason stored per package |
 | [eopkg listinstalled.py](https://github.com/getsolus/eopkg/blob/main/pisi/cli/listinstalled.py) | `-e` and `-a` split the two, they can't be used together |
 | [eopkg itembyrepo.py](https://github.com/getsolus/eopkg/blob/main/pisi/db/itembyrepo.py) | a name no repo has stops the whole install, so each name is checked first |
+| [eopkg listrepo.py](https://github.com/getsolus/eopkg/blob/main/pisi/cli/listrepo.py) | `list-repo` prints `name [active]` with the address on the next line |
+| [eopkg addrepo.py](https://github.com/getsolus/eopkg/blob/main/pisi/cli/addrepo.py) | `add-repo <repo> <indexuri>`, alias `ar` |
+| [sysfs PCI](https://docs.kernel.org/PCI/sysfs-pci.html) | each device has a `class` and `vendor` file |
+| [pci-ids, class 03](https://admin.pci-ids.ucw.cz/read/PD/03) | 03 is a display controller, the file says `0x030000` so only the first two digits count |
+| [pci-ids, 10de](https://admin.pci-ids.ucw.cz/read/PC/10de), [1002](https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids), [8086](https://admin.pci-ids.ucw.cz/read/PC/8086) | NVIDIA, AMD/ATI and Intel |
 | [Flatpak command reference](https://docs.flatpak.org/en/latest/flatpak-command-reference.html) | same flatpak commands as Fedora |
 
 ### 📦 eopkg 6
@@ -175,11 +190,17 @@ Same as on Fedora, see above.
 ### 📋 Package list backup (18 Dec)
 Extras tab. `moss pkg list --explicit` is the list, and that's the whole system model, base packages included, so on AerynOS the card says "what's in your system". Import checks each name against `moss pkg list --available` first, because one name moss doesn't know makes the whole `moss pkg add` fail. It goes on as one new state, so you can roll it back. I left `moss state export` and `moss sync --import` alone, the import makes the file the only truth and exports carry `file://` repos from the box they came from.
 
+Since 2.6.2 (20 Dec) the export also saves your extra repos from `/etc/moss/repo.d/*.kdl`, `file://` and disabled ones left out. Ticked ones go on with `moss repo add <name> <url> -p <priority>`, or `--root-index channel=..,version=..` for volatile and unstable, before the packages. The GPU check reads `/sys/bus/pci/devices/*/class` and `vendor`, display cards only (class starts `0x03`), so no lspci. It goes by the package name (nvidia, amdgpu/radeon/rocm, intel-media and the like). If it can't tell what card you've got, nothing gets greyed.
+
 | Source | What it says |
 |---|---|
 | `moss pkg list --help` | `--explicit` is "explicitly added packages in the system-model", `--installed` and `--available` too |
 | `moss pkg add --dry-run <names>` | one unknown name fails the lot, nothing gets added |
 | [os-tools sync.rs](https://raw.githubusercontent.com/AerynOS/os-tools/main/moss/src/cli/sync.rs) | `--import` only uses the repositories and packages from the file |
+| `moss repo add --help` | `<NAME> <URL>`, `-p` priority, `--root-index` takes the base uri plus `channel=` and `version=` |
+| [sysfs PCI](https://docs.kernel.org/PCI/sysfs-pci.html) | each device has a `class` and `vendor` file |
+| [pci-ids, class 03](https://admin.pci-ids.ucw.cz/read/PD/03) | 03 is a display controller, the file says `0x030000` so only the first two digits count |
+| [pci-ids, 10de](https://admin.pci-ids.ucw.cz/read/PC/10de), [1002](https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids), [8086](https://admin.pci-ids.ucw.cz/read/PC/8086) | NVIDIA, AMD/ATI and Intel |
 | [Flatpak command reference](https://docs.flatpak.org/en/latest/flatpak-command-reference.html) | same flatpak commands as Fedora |
 
 ### 🗂️ Samba sharing card (7 Dec)
