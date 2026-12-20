@@ -1,5 +1,5 @@
 Name:           linuxtweaks-updater
-Version:        9.1.0
+Version:        9.1.1
 Release:        1%{?dist}
 Summary:       🛡️ Tolga's personal System tray for 📦 dnf/flatpak updates
 License:        GPL-3.0-or-later
@@ -360,6 +360,10 @@ if [ "$1" -eq 0 ]; then
 fi
 
 %changelog
+* Sun Dec 20 2026 Tolga Erok <kingtolga@gmail.com> - 9.1.1-1
+- import list greys out gpu drivers for a gpu this box doesn't have
+- package list now saves your extra repos and import can add them back
+
 * Sat Dec 19 2026 Tolga Erok <kingtolga@gmail.com> - 9.1.0-1
 - Extras has new cards for Dolphin search, after suspend, shutting down faster, WordCraft and virt-manager
 
