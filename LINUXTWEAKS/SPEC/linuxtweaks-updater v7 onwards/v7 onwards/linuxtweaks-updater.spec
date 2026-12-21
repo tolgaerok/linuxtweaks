@@ -1,5 +1,5 @@
 Name:           linuxtweaks-updater
-Version:        9.1.1
+Version:        9.1.2
 Release:        1%{?dist}
 Summary:       🛡️ Tolga's personal System tray for 📦 dnf/flatpak updates
 License:        GPL-3.0-or-later
@@ -360,6 +360,9 @@ if [ "$1" -eq 0 ]; then
 fi
 
 %changelog
+* Mon Dec 21 2026 Tolga Erok <kingtolga@gmail.com> - 9.1.2-1
+- browser in ram can't lose the profile folder after a kill now
+
 * Sun Dec 20 2026 Tolga Erok <kingtolga@gmail.com> - 9.1.1-1
 - import list greys out gpu drivers for a gpu this box doesn't have
 - package list now saves your extra repos and import can add them back
