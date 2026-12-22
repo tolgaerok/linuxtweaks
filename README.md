@@ -8,7 +8,7 @@
 
 **My one app for keeping Fedora and Solus up to date and running well.**
 
-[![Fedora](https://img.shields.io/badge/Version-9.1.2-51A2DA?label=Fedora%2044%2B&logo=fedora&logoColor=white)](#-fedora)
+[![Fedora](https://img.shields.io/badge/Version-9.1.3-51A2DA?label=Fedora%2044%2B&logo=fedora&logoColor=white)](#-fedora)
 [![Solus](https://img.shields.io/badge/Solus-9.1.2-5294E2?label=Solus%204.9&logo=solus&logoColor=white)](#-solus)
 [![AerynOS](https://img.shields.io/badge/AerynOS-2.6.2-b48ead?label=AerynOS&logoColor=white)](#-aerynos)
 [![KDE Plasma](https://img.shields.io/badge/KDE_Plasma-6-1D99F3?logo=kde&logoColor=white)](https://kde.org/plasma-desktop)
@@ -57,7 +57,7 @@ It runs on **Fedora** and on **Solus**. Same app, same tabs, same look. Undernea
 
 ## What it does
 
-**LinuxTweaks** sits in your system tray. Left click it for the window. The tabs are a menu down the left side, in cards: Updates and Health on top, then System, Hardware and Software. The update count shows next to Updates. The little **Fedora** or **Solus** tag next to the name tells you which build you've got, it's in About and the new version popup too.
+**LinuxTweaks** sits in your system tray. Left click it for the window. The tabs are a menu down the left side, in cards: Updates and Health on top, then System, Hardware and Software. The update count shows next to Updates. On Fedora long notes sit behind a little **i**, point at it to read them, and **✨ Recommended** at the top looks at your PC, shows what I'd change with the old and new value, and Undo puts it back. The little **Fedora** or **Solus** tag next to the name tells you which build you've got, it's in About and the new version popup too.
 
 | Tab | In short |
 |---|---|

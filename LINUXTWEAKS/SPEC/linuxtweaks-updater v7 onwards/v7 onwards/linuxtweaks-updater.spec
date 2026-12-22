@@ -1,5 +1,5 @@
 Name:           linuxtweaks-updater
-Version:        9.1.2
+Version:        9.1.3
 Release:        1%{?dist}
 Summary:       🛡️ Tolga's personal System tray for 📦 dnf/flatpak updates
 License:        GPL-3.0-or-later
@@ -360,6 +360,11 @@ if [ "$1" -eq 0 ]; then
 fi
 
 %changelog
+* Tue Dec 22 2026 Tolga Erok <kingtolga@gmail.com> - 9.1.3-1
+- every tab has the new tighter look now, long notes sit behind a little i
+- ✨ Recommended button checks your pc, shows what I'd change, undo puts it all back
+- health is one line per check now, click it for the rest
+
 * Mon Dec 21 2026 Tolga Erok <kingtolga@gmail.com> - 9.1.2-1
 - browser in ram can't lose the profile folder after a kill now
 
