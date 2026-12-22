@@ -10,7 +10,7 @@ One page per tab. Each one says what it does, what's different on Fedora, Solus 
 
 They're the menu down the left side of the window, one card per group. Updates and Health are on top, the rest sit under System, Hardware and Software.
 
-**✨ Recommended** at the top (Fedora for now) looks at your RAM, CPU and games and lists what I'd change, old value next to the new one. You untick what you don't want. It runs the same things as the switches in the tabs and saves your old values first, so **Undo** works later too.
+**✨ Recommended** at the top looks at your RAM, CPU and games and lists what I'd change, old value next to the new one. You untick what you don't want. It runs the same things as the switches in the tabs and saves your old values first, so **Undo** works later too.
 
 - [🫟 Updates](updates.md)
 - [💽 Drives](drives.md)
