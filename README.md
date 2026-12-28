@@ -11,7 +11,7 @@
 [![Fedora](https://img.shields.io/badge/Version-9.1.3-51A2DA?label=Fedora%2044%2B&logo=fedora&logoColor=white)](#-fedora)
 [![Solus](https://img.shields.io/badge/Solus-9.1.3-5294E2?label=Solus%204.9&logo=solus&logoColor=white)](#-solus)
 [![AerynOS](https://img.shields.io/badge/AerynOS-3.0.1-b48ead?label=AerynOS&logoColor=white)](#-aerynos)
-[![Aurora and Bluefin](https://img.shields.io/badge/Aurora-1.1-8A63D2?label=Aurora%20%2F%20Bluefin&logo=linux&logoColor=white)](#-aurora-and-bluefin)
+[![Aurora and Bluefin](https://img.shields.io/badge/Aurora-1.2-8A63D2?label=Aurora%20%2F%20Bluefin&logo=linux&logoColor=white)](#-aurora-and-bluefin)
 [![KDE Plasma](https://img.shields.io/badge/KDE_Plasma-6-1D99F3?logo=kde&logoColor=white)](https://kde.org/plasma-desktop)
 [![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)](https://www.python.org)
 [![PyQt5](https://img.shields.io/badge/PyQt5-GUI-41CD52?logo=qt&logoColor=white)](https://www.riverbankcomputing.com/software/pyqt)
@@ -187,7 +187,7 @@ Image based, so there's no package. It's a signed tarball, the app goes in your 
 | | Fedora | Solus | Aurora and Bluefin |
 |---|---|---|---|
 | **Is it installed?** | `dnf info linuxtweaks-updater`, or run the [one line](#-one-line-any-distro), it says what's on here | `eopkg info linuxtweaks-updater`, or the one line | Run the one line, it says what's on here |
-| **Which build?** | A blue **Fedora** tag next to the name | A blue **Solus** tag next to the name | A blue **Fedora-Silverblue** tag next to the name |
+| **Which build?** | A blue **Fedora** tag next to the name | A blue **Solus** tag next to the name | A blue tag next to the name, **Aurora**, **Bluefin**, **Silverblue**, **Kinoite** or **COSMIC** |
 | **Uninstall** | **About → Uninstall…**, or `sudo dnf remove linuxtweaks-updater` | **About → Uninstall…**, it clears your settings first | **About → Uninstall…** |
 | **Changelog** | **What's new**, or `rpm -q --changelog linuxtweaks-updater` | **What's new**, or `less /usr/share/doc/linuxtweaks-updater/CHANGELOG` | **What's new** |
 
