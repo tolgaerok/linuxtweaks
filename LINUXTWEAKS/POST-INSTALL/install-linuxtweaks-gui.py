@@ -27,10 +27,12 @@ except ImportError:
 SCRIPT = sys.argv[1] if len(sys.argv) > 1 else "install-linuxtweaks.sh"
 # my LinuxTweaks icon, the script puts it next to me
 ICON = Path(__file__).resolve().parent / "install-linuxtweaks-icon.png"
-TAGS = {"fedora": ("Fedora", "#51a2da"), "solus": ("Solus", "#5294e2"), "aerynos": ("AerynOS", "#b48ead")}
+TAGS = {"fedora": ("Fedora", "#51a2da"), "solus": ("Solus", "#5294e2"), "aerynos": ("AerynOS", "#b48ead"),
+        "aurora": ("Aurora", "#51a2da")}
 HOW = {"fedora": ("RPM", "my key, checked with rpmkeys before anything installs", "dnf"),
        "solus": ("eopkg", "its .asc and my key, gpgv says good or it stops", "eopkg"),
-       "aerynos": ("stone", "its .asc and my key, then my moss repo on GitHub", "moss")}
+       "aerynos": ("stone", "its .asc and my key, then my moss repo on GitHub", "moss"),
+       "aurora": ("tarball", "its .asc and my key, gpgv says good or it stops", "rpm-ostree")}
 STYLE = """
 QWidget { background: #2e3440; color: #eceff4; font-size: 14px; }
 #head { font-size: 20px; font-weight: bold; }
@@ -199,6 +201,9 @@ class Window(QWidget):
         self.info = dict(line.split("=", 1) for line in out if "=" in line)
         distro = self.info.get("distro", "unknown")
         name, colour = TAGS.get(distro, (self.info.get("name", "?"), "#4c566a"))
+        # bluefin takes the same build as aurora, say which one you're on
+        if distro == "aurora" and self.info.get("name", "").startswith("Bluefin"):
+            name = "Bluefin"
         self.tag.setText(name)
         self.tag.setStyleSheet(f"background: {colour}; color: #2e3440; border-radius: 9px; "
                                "padding: 1px 10px; font-size: 12px; font-weight: bold;")
@@ -207,7 +212,8 @@ class Window(QWidget):
         if distro == "unknown":
             self.sub.setText(f"found {self.info.get('name', 'something')}")
             cl = self.card("Not a distro I know", self.info.get("name", ""), "red")
-            self.text(cl, "LinuxTweaks is for Fedora, Solus and AerynOS. The Mint one isn't out yet.")
+            self.text(cl, "LinuxTweaks is for Fedora, Solus, AerynOS, Aurora and Bluefin. "
+                          "The Mint one isn't out yet.")
             self.button("Close", self.close)
             self.buttons.addStretch()
         elif not new:
@@ -249,7 +255,8 @@ class Window(QWidget):
             self.text(cl, "You've got it already. Update it, or take it off.")
             self.button(f"Update to {new}", lambda: self.work(["--update"]), "go")
         else:
-            self.text(cl, "You're on the newest. New versions come from About → Check for LinuxTweaks updates.")
+            self.text(cl, "You're on the newest." + ("" if self.info.get("distro") == "aurora" else
+                          " New versions come from About → Check for LinuxTweaks updates."))
         self.button("Remove LinuxTweaks", self.remove, "red")
         self.button("Close", self.close)
         self.buttons.addStretch()
@@ -323,8 +330,10 @@ class Window(QWidget):
                                         YES | NO, NO) == YES:
                     self.run(["--wipe"], lambda *_: self.note.setText("Your settings are gone too."))
                 return
-            self.text(cl, "It starts by itself when you log in. New versions come from "
-                          "About → Check for LinuxTweaks updates, you won't need me again.")
+            self.text(cl, "It starts by itself when you log in. Run me again for a new version."
+                      if self.info.get("distro") == "aurora" else
+                      "It starts by itself when you log in. New versions come from "
+                      "About → Check for LinuxTweaks updates, you won't need me again.")
             self.button("Close", self.close, "go")
             self.buttons.addStretch()
             self.note.setText("")

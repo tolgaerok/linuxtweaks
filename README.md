@@ -6,11 +6,12 @@
 
 # 🫟 LinuxTweaks 2026
 
-**My one app for keeping Fedora and Solus up to date and running well.**
+**My one app for keeping Fedora, Solus, AerynOS, Aurora and Bluefin up to date and running well.**
 
 [![Fedora](https://img.shields.io/badge/Version-9.1.3-51A2DA?label=Fedora%2044%2B&logo=fedora&logoColor=white)](#-fedora)
 [![Solus](https://img.shields.io/badge/Solus-9.1.3-5294E2?label=Solus%204.9&logo=solus&logoColor=white)](#-solus)
 [![AerynOS](https://img.shields.io/badge/AerynOS-3.0.1-b48ead?label=AerynOS&logoColor=white)](#-aerynos)
+[![Aurora and Bluefin](https://img.shields.io/badge/Aurora-1.0-8A63D2?label=Aurora%20%2F%20Bluefin&logo=linux&logoColor=white)](#-aurora-and-bluefin)
 [![KDE Plasma](https://img.shields.io/badge/KDE_Plasma-6-1D99F3?logo=kde&logoColor=white)](https://kde.org/plasma-desktop)
 [![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)](https://www.python.org)
 [![PyQt5](https://img.shields.io/badge/PyQt5-GUI-41CD52?logo=qt&logoColor=white)](https://www.riverbankcomputing.com/software/pyqt)
@@ -18,6 +19,7 @@
 
 [![RPM](https://img.shields.io/badge/RPM-GPG_signed-2e3440?logo=gnuprivacyguard&logoColor=white)](#-fedora)
 [![eopkg](https://img.shields.io/badge/eopkg-GPG_signed-2e3440?logo=gnuprivacyguard&logoColor=white)](#-solus)
+[![tarball](https://img.shields.io/badge/tarball-GPG_signed-2e3440?logo=gnuprivacyguard&logoColor=white)](#-aurora-and-bluefin)
 [![License](https://img.shields.io/badge/License-GPL--3.0--or--later-blue)](https://github.com/tolgaerok/linuxtweaks/blob/main/LICENSE)
 [![Status](https://img.shields.io/badge/Status-Active-brightgreen)](https://github.com/tolgaerok/linuxtweaks)
 [![Last commit](https://img.shields.io/github/last-commit/tolgaerok/linuxtweaks)](https://github.com/tolgaerok/linuxtweaks/commits/main)
@@ -31,7 +33,7 @@
 
 It started as my update manager, because I was sick of hunting through different tools to check for updates. DNF here, Flatpak there. Then my tweak scripts moved in, one tab each. Now it's one place for all of it, and it just works.
 
-It runs on **Fedora** and on **Solus**. Same app, same tabs, same look. Underneath, Fedora gets dnf and an RPM, Solus gets eopkg and a proper Solus package built with solbuild. Where the two distros do things differently, the app does it their way..
+It runs on **Fedora** and on **Solus**. Same app, same tabs, same look. Underneath, Fedora gets dnf and an RPM, Solus gets eopkg and a proper Solus package built with solbuild. Where the two distros do things differently, the app does it their way.. AerynOS has its own build too, and there's one for [Aurora and Bluefin](docs/aurora.md).
 
 <div align="center">
 
@@ -85,7 +87,7 @@ It runs on **Fedora** and on **Solus**. Same app, same tabs, same look. Undernea
 
 ### 👍 One line, any distro
 
-Fedora, Solus or AerynOS, it's the same line:
+Fedora, Solus, AerynOS, Aurora or Bluefin, it's the same line:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/tolgaerok/linuxtweaks/main/LINUXTWEAKS/POST-INSTALL/install-linuxtweaks.sh | bash
@@ -102,7 +104,7 @@ On a desktop that already has PyQt it opens a window in the LinuxTweaks look. A 
 
 Put the option after `bash -s --`, for example `curl -fsSL …/install-linuxtweaks.sh | bash -s -- --check`.
 
-Rather do it by hand? Pick yours: [🎩 Fedora](#-fedora) · [🌀 Solus](#-solus) · [🪨 AerynOS](#-aerynos)
+Rather do it by hand? Pick yours: [🎩 Fedora](#-fedora) · [🌀 Solus](#-solus) · [🪨 AerynOS](#-aerynos) · [🌅 Aurora and Bluefin](#-aurora-and-bluefin)
 
 ### 🎩 Fedora
 
@@ -176,14 +178,18 @@ sudo moss install linuxtweaks-updater    # moss 0.26.10 and up: sudo moss pkg ad
 
 Every `.stone` has a `.asc` next to it, signed with the same key as the RPMs. New versions come from **About → Check for LinuxTweaks updates**, same as Solus, and one that isn't signed by me never gets installed. Old LinuxTweaks builds stay on your pc in `/var/lib/linuxtweaks-updater/repo-old`, so moss can still read and go back to your older states after an update.
 
+### 🌅 Aurora and Bluefin
+
+Image based, so there's no package. It's a signed tarball, the app goes in your home folder and the root helpers in `/var/usrlocal`. The [one line](#-one-line-any-distro) does it. If something's missing from your image it gets layered, then you reboot and run the line again. Bluefin hasn't been tried on a real box yet. More on the [wiki page](docs/aurora.md).
+
 ### 📋 Installed? Uninstall? What's new?
 
-| | Fedora | Solus |
-|---|---|---|
-| **Is it installed?** | `dnf info linuxtweaks-updater`, or run the [one line](#-one-line-any-distro), it says what's on here | `eopkg info linuxtweaks-updater`, or the one line |
-| **Which build?** | A blue **Fedora** tag next to the name | A blue **Solus** tag next to the name |
-| **Uninstall** | **About → Uninstall…**, or `sudo dnf remove linuxtweaks-updater` | **About → Uninstall…**, it clears your settings first |
-| **Changelog** | **What's new**, or `rpm -q --changelog linuxtweaks-updater` | **What's new**, or `less /usr/share/doc/linuxtweaks-updater/CHANGELOG` |
+| | Fedora | Solus | Aurora and Bluefin |
+|---|---|---|---|
+| **Is it installed?** | `dnf info linuxtweaks-updater`, or run the [one line](#-one-line-any-distro), it says what's on here | `eopkg info linuxtweaks-updater`, or the one line | Run the one line, it says what's on here |
+| **Which build?** | A blue **Fedora** tag next to the name | A blue **Solus** tag next to the name | A blue **Fedora-Silverblue** tag next to the name |
+| **Uninstall** | **About → Uninstall…**, or `sudo dnf remove linuxtweaks-updater` | **About → Uninstall…**, it clears your settings first | **About → Uninstall…** |
+| **Changelog** | **What's new**, or `rpm -q --changelog linuxtweaks-updater` | **What's new**, or `less /usr/share/doc/linuxtweaks-updater/CHANGELOG` | **What's new** |
 
 Uninstalling takes the app, its timers, the menu launcher and its settings. Your installed packages stay as they are, and so do the tweaks you made. They're your system settings, not part of the app. To undo one by hand, see [Undo a tweak](docs/troubleshooting.md#undo-a-tweak).
 
@@ -192,13 +198,13 @@ Uninstalling takes the app, its timers, the menu launcher and its settings. Your
 Everything else, one page per tab, with what's different on each distro and what I read to build it:
 
 - [🫟 Updates](docs/updates.md) · [💽 Drives](docs/drives.md) · [🧠 Memory](docs/memory.md) · [🌐 Network](docs/network.md) · [🐧 Kernels](docs/kernels.md) · [🎮 GPU](docs/gpu.md) · [📦 Boxes](docs/boxes.md) · [❄️ Nix](docs/nix.md) · [🧩 Extras](docs/extras.md) · [🩺 Health](docs/health.md) · [📊 Usage sharing](docs/usage-sharing.md) · [⚙️ Under the hood](docs/under-the-hood.md) · [🛠️ Troubleshooting](docs/troubleshooting.md)
-- Each distro's own stuff: [🎩 Fedora](docs/fedora.md) · [🌀 Solus](docs/solus.md) · [🪨 AerynOS](docs/aerynos.md)
+- Each distro's own stuff: [🎩 Fedora](docs/fedora.md) · [🌀 Solus](docs/solus.md) · [🪨 AerynOS](docs/aerynos.md) · [🌅 Aurora and Bluefin](docs/aurora.md)
 
 ## Built for
 
 | | |
 |---|---|
-| **OS** | Fedora 44+, Solus 4.9 and AerynOS |
+| **OS** | Fedora 44+, Solus 4.9, AerynOS, Aurora and Bluefin |
 | **Packages** | RPM (dnf), eopkg (built with solbuild) and stone (built with boulder) |
 | **Desktop** | KDE Plasma 6 |
 | **Language** | Python (PyQt5) and Bash |

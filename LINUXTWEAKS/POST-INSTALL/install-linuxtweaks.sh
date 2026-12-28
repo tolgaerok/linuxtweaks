@@ -29,6 +29,8 @@ STONE_INDEX=$RAW/LINUXTWEAKS/STONE/AERYNOS/stone.index
 FPR=B7574AE0016A7493E9AB64E4F75286EAE1540626
 PKG=linuxtweaks-updater
 UA="LinuxTweaks-installer"
+# aurora and bluefin are image based, it lives in your home there, not a package
+AURORA_APP="$HOME/.local/share/linuxtweaks-aurora"
 
 # plain lines for my window, colours for a terminal
 PLAIN=0
@@ -63,6 +65,7 @@ find_distro() {
         fedora) DISTRO=fedora ;;
         solus) DISTRO=solus ;;
         aerynos) DISTRO=aerynos ;;
+        aurora | bluefin) DISTRO=aurora ;;
         *)
             if command -v eopkg >/dev/null 2>&1; then DISTRO=solus
             else DISTRO=unknown
@@ -74,7 +77,7 @@ find_distro() {
 
 installed_version() {
     local f
-    for f in /usr/lib/$PKG/tray/version.py /usr/lib64/$PKG/tray/version.py; do
+    for f in "$AURORA_APP/tray/version.py" /usr/lib/$PKG/tray/version.py /usr/lib64/$PKG/tray/version.py; do
         [ -f "$f" ] && { sed -n 's/^__version__ = "v\{0,1\}\([^"]*\)".*/\1/p' "$f"; return; }
     done
 }
@@ -86,6 +89,7 @@ folder_and_pattern() {
         fedora) FOLDER="RPM/linuxtweaks-updater%20v7x"; PAT="^$PKG-[0-9.]+-[0-9]+\.fc[0-9]+\.noarch\.rpm[|]" ;;
         solus) FOLDER="EOPKG/SOLUS"; PAT="^$PKG-[0-9.]+-[0-9]+-[0-9]+-x86_64\.eopkg[|]" ;;
         aerynos) FOLDER="STONE/AERYNOS"; PAT="^$PKG-[0-9.]+-[0-9]+-[0-9]+-x86_64\.stone[|]" ;;
+        aurora) FOLDER="AURORA"; PAT="^linuxtweaks-aurora-[0-9.]+\.tar\.gz[|]" ;;
     esac
 }
 
@@ -105,7 +109,7 @@ newest() {
     NEW_SIZE=${line%%|*}
     NEW_URL=${line#*|}
     # linuxtweaks-updater-8.2.94-1.fc44.noarch.rpm -> 8.2.94
-    NEW_VER=$(echo "$NEW_NAME" | sed -E "s/^$PKG-([0-9.]+)-.*/\1/")
+    NEW_VER=$(echo "$NEW_NAME" | sed -E "s/^($PKG|linuxtweaks-aurora)-([0-9.]+)(\.tar\.gz|-.*)$/\2/")
 }
 
 # ---- download and check it's mine -------------------------------------
@@ -252,6 +256,38 @@ restart_tray() {
     command -v "$PKG" >/dev/null 2>&1 && setsid -f "$PKG" >/dev/null 2>&1
 }
 
+# no root step of mine here, run-here.sh from the tarball does it and asks
+# for the password itself. 3 from it = the image needs a reboot first
+aurora_install() {
+    local rc
+    mkdir -p "$WORK/src"
+    tar -xzf "$FILE" -C "$WORK/src" --strip-components=1 || die "couldn't unpack it"
+    say step "installing it, it asks for your password if it needs it"
+    if [ "$GUI" = 1 ]; then
+        LT_PKEXEC=1 bash "$WORK/src/run-here.sh" </dev/null 2>&1 | show
+        rc=${PIPESTATUS[0]}
+    else
+        bash "$WORK/src/run-here.sh" </dev/tty
+        rc=$?
+    fi
+    if [ "$rc" = 3 ]; then
+        say done "some packages went into the image, reboot and run me again to finish"
+        exit 0
+    fi
+    [ "$rc" = 0 ] || die "it didn't go in"
+    say done "LinuxTweaks $NEW_VER is in, look for it in your tray"
+}
+
+aurora_remove() {
+    local root=(sudo)
+    [ "$GUI" = 1 ] && root=(pkexec)
+    [ -f "$AURORA_APP/run-here.sh" ] || die "LinuxTweaks isn't on here"
+    say step "taking the root helpers off, one password"
+    "${root[@]}" /usr/bin/bash "$AURORA_APP/install-helpers.sh" --undo || die "helpers not removed, nothing else touched"
+    bash "$AURORA_APP/run-here.sh" --undo || die "couldn't take it off"
+    say done "LinuxTweaks is off this pc"
+}
+
 do_install() {
     local extras=$1 dir=$WORK
     newest || die "couldn't reach my GitHub, check your internet"
@@ -259,6 +295,7 @@ do_install() {
     [ "$DISTRO" = aerynos ] && [ "$ACTION" = update ] && dir="$HOME/.cache/$PKG"
     download "$dir"
     verify
+    [ "$DISTRO" = aurora ] && { aurora_install; return; }
     as_root "$ACTION" "$DISTRO" "$FILE" "$extras"
     say step "starting LinuxTweaks"
     restart_tray
@@ -270,7 +307,7 @@ do_install() {
 # so it goes back on disk first
 browser_ram_off() {
     local lib b out
-    for lib in /usr/lib/$PKG/lib /usr/lib64/$PKG/lib; do
+    for lib in "$AURORA_APP/lib" /usr/lib/$PKG/lib /usr/lib64/$PKG/lib; do
         [ -f "$lib/browser_ram.sh" ] || continue
         for b in firefox librewolf; do
             out=$(bash "$lib/browser_ram.sh" status "$b" 2>/dev/null)
@@ -299,6 +336,7 @@ remove_list() {
 
 do_remove() {
     browser_ram_off
+    [ "$DISTRO" = aurora ] && { aurora_remove; return; }
     as_root remove "$DISTRO" -
     pkill -u "$(id -u)" -f "$PKG/tray/tray.py" 2>/dev/null
     say done "LinuxTweaks is off this pc"
@@ -329,7 +367,7 @@ ask() {
 terminal() {
     local have extras="" a
     printf '\n\033[1;36m  LinuxTweaks installer\033[0m  \033[0;34m%s\033[0m\n\n' "$DNAME"
-    [ "$DISTRO" = unknown ] && die "LinuxTweaks is for Fedora, Solus and AerynOS, this is $DNAME"
+    [ "$DISTRO" = unknown ] && die "LinuxTweaks is for Fedora, Solus, AerynOS, Aurora and Bluefin, this is $DNAME"
     newest || die "couldn't reach my GitHub, check your internet"
     have=$(installed_version)
     if [ -z "$have" ]; then

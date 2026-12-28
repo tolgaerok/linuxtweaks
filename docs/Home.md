@@ -36,6 +36,7 @@ Packaging, signing, the rules each one has and the odd things it does its own wa
 - [🎩 Fedora](fedora.md)
 - [🌀 Solus](solus.md)
 - [🪨 AerynOS](aerynos.md)
+- [🌅 Aurora and Bluefin](aurora.md)
 
 ## Installing
 
