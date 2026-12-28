@@ -201,9 +201,11 @@ class Window(QWidget):
         self.info = dict(line.split("=", 1) for line in out if "=" in line)
         distro = self.info.get("distro", "unknown")
         name, colour = TAGS.get(distro, (self.info.get("name", "?"), "#4c566a"))
-        # bluefin takes the same build as aurora, say which one you're on
-        if distro == "aurora" and self.info.get("name", "").startswith("Bluefin"):
-            name = "Bluefin"
+        # the others take the same build as aurora, say which one you're on
+        if distro == "aurora":
+            for other in ("Bluefin", "Silverblue", "Kinoite", "COSMIC"):
+                if other in self.info.get("name", ""):
+                    name = other
         self.tag.setText(name)
         self.tag.setStyleSheet(f"background: {colour}; color: #2e3440; border-radius: 9px; "
                                "padding: 1px 10px; font-size: 12px; font-weight: bold;")

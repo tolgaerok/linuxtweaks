@@ -20,7 +20,7 @@ On these the whole system comes as one image and you can't write to it, so Linux
 
 Run the [one line](../README.md#installation). If something it needs is missing, it adds it, asks you to reboot and you run the line again. A new version is the same line again. **About → Uninstall…** takes it off.
 
-Bluefin LTS isn't covered. Bluefin hasn't been tried on a real box yet, and a few spots in the app still say Aurora. Silverblue and Kinoite haven't been tried either.
+Bluefin LTS isn't covered. Bluefin hasn't been tried on a real box yet, and a few spots in the app still say Aurora. The same build and the same one line also take Fedora Silverblue, Kinoite and COSMIC Atomic, none of those tried on a real box yet.
 
 ## ❄️ Nix
 

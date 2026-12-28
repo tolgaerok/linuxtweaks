@@ -11,7 +11,7 @@
 [![Fedora](https://img.shields.io/badge/Version-9.1.3-51A2DA?label=Fedora%2044%2B&logo=fedora&logoColor=white)](#-fedora)
 [![Solus](https://img.shields.io/badge/Solus-9.1.3-5294E2?label=Solus%204.9&logo=solus&logoColor=white)](#-solus)
 [![AerynOS](https://img.shields.io/badge/AerynOS-3.0.1-b48ead?label=AerynOS&logoColor=white)](#-aerynos)
-[![Aurora and Bluefin](https://img.shields.io/badge/Aurora-1.0-8A63D2?label=Aurora%20%2F%20Bluefin&logo=linux&logoColor=white)](#-aurora-and-bluefin)
+[![Aurora and Bluefin](https://img.shields.io/badge/Aurora-1.1-8A63D2?label=Aurora%20%2F%20Bluefin&logo=linux&logoColor=white)](#-aurora-and-bluefin)
 [![KDE Plasma](https://img.shields.io/badge/KDE_Plasma-6-1D99F3?logo=kde&logoColor=white)](https://kde.org/plasma-desktop)
 [![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)](https://www.python.org)
 [![PyQt5](https://img.shields.io/badge/PyQt5-GUI-41CD52?logo=qt&logoColor=white)](https://www.riverbankcomputing.com/software/pyqt)
@@ -180,7 +180,7 @@ Every `.stone` has a `.asc` next to it, signed with the same key as the RPMs. Ne
 
 ### 🌅 Aurora and Bluefin
 
-Image based, so there's no package. It's a signed tarball, the app goes in your home folder and the root helpers in `/var/usrlocal`. The [one line](#-one-line-any-distro) does it. If something's missing from your image it gets layered, then you reboot and run the line again. Bluefin hasn't been tried on a real box yet. More on the [wiki page](docs/aurora.md).
+Image based, so there's no package. It's a signed tarball, the app goes in your home folder and the root helpers in `/var/usrlocal`. The [one line](#-one-line-any-distro) does it. If something's missing from your image it gets layered, then you reboot and run the line again. Bluefin hasn't been tried on a real box yet. More on the [wiki page](docs/aurora.md). Fedora Silverblue, Kinoite and COSMIC Atomic take the same build, not tried on a real box yet.
 
 ### 📋 Installed? Uninstall? What's new?
 

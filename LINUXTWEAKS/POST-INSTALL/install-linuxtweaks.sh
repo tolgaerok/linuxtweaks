@@ -58,11 +58,20 @@ show() { local l; while IFS= read -r l; do say log "$l"; done; }
 find_distro() {
     local f=/etc/os-release
     [ -f "$f" ] || f=/usr/lib/os-release
-    ID="" NAME="" PRETTY_NAME=""
+    ID="" NAME="" PRETTY_NAME="" VARIANT_ID=""
     # shellcheck disable=SC1090
     [ -f "$f" ] && . "$f"
     case "${ID:-}" in
-        fedora) DISTRO=fedora ;;
+        fedora)
+            DISTRO=fedora
+            # silverblue and friends call themselves fedora, but there's no dnf
+            # install there, they take the same build as aurora
+            if [ -e /run/ostree-booted ]; then
+                case "$VARIANT_ID" in
+                    silverblue | kinoite | cosmic-atomic) DISTRO=aurora ;;
+                esac
+            fi
+            ;;
         solus) DISTRO=solus ;;
         aerynos) DISTRO=aerynos ;;
         aurora | bluefin) DISTRO=aurora ;;
