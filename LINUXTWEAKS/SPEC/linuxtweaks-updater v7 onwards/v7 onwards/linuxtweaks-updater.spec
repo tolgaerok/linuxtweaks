@@ -1,5 +1,5 @@
 Name:           linuxtweaks-updater
-Version:        9.1.4
+Version:        9.1.5
 Release:        1%{?dist}
 Summary:       🛡️ Tolga's personal System tray for 📦 dnf/flatpak updates
 License:        GPL-3.0-or-later
@@ -37,6 +37,8 @@ Requires:       fira-code-fonts
 Requires:       duf
 # Browser in RAM (Memory tab): rsync copies the profile to ram and back
 Requires:       /usr/bin/rsync
+# the network tab reads wi-fi power saving with it
+Requires:       iw
 # the Traffic tab. not in fedora, only terra has it, so weak: there when you've got terra
 Recommends:     bandwhich
 # what my install/uninstall scripts need while they run
@@ -360,6 +362,10 @@ if [ "$1" -eq 0 ]; then
 fi
 
 %changelog
+* Tue Dec 29 2026 Tolga Erok <kingtolga@gmail.com> - 9.1.5-1
+- CAKE is wired only now, flick it off and on once
+- Wi-Fi power saving shows on or off again
+
 * Mon Dec 28 2026 Tolga Erok <kingtolga@gmail.com> - 9.1.4-1
 - updates card has a line each now, dots while it checks, then green or red
 
