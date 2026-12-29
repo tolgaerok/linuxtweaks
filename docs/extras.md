@@ -239,3 +239,14 @@ The chime is a little sound when the install window's done, so you can walk off 
 ---
 
 [🏠 Wiki home](Home.md) · [⬆ Top](#top)
+
+## 👀 What will this run? (29 Dec)
+
+The little `</>` next to a switch shows what it does before you flick it: a few plain lines, and under them the real script off your own box, with a copy button. It's on the switches in Extras, Network, Memory and a few others.
+
+Checked against:
+
+- [QPlainTextEdit](https://doc.qt.io/qt-6/qplaintextedit.html), no line wrap and read only
+- [QToolButton](https://doc.qt.io/qt-6/qtoolbutton.html)
+- [QClipboard](https://doc.qt.io/qt-6/qclipboard.html)
+- [PyQt6 vs PyQt5](https://www.riverbankcomputing.com/static/Docs/PyQt6/pyqt5_differences.html)

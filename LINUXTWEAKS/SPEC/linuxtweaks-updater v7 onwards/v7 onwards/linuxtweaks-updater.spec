@@ -1,5 +1,5 @@
 Name:           linuxtweaks-updater
-Version:        9.1.5
+Version:        9.1.6
 Release:        1%{?dist}
 Summary:       🛡️ Tolga's personal System tray for 📦 dnf/flatpak updates
 License:        GPL-3.0-or-later
@@ -362,6 +362,10 @@ if [ "$1" -eq 0 ]; then
 fi
 
 %changelog
+* Tue Dec 29 2026 Tolga Erok <kingtolga@gmail.com> - 9.1.6-1
+- new </> next to the switches, see what it'll run before you flick it
+- the real script's in there too, copy it if you like
+
 * Tue Dec 29 2026 Tolga Erok <kingtolga@gmail.com> - 9.1.5-1
 - CAKE is wired only now, flick it off and on once
 - Wi-Fi power saving shows on or off again
