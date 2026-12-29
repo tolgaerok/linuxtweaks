@@ -9,7 +9,7 @@
 **My one app for keeping Fedora, Solus, AerynOS, Aurora and Bluefin up to date and running well.**
 
 [![Fedora](https://img.shields.io/badge/Version-9.1.6-51A2DA?label=Fedora%2044%2B&logo=fedora&logoColor=white)](#-fedora)
-[![Solus](https://img.shields.io/badge/Solus-9.1.5-5294E2?label=Solus%204.9&logo=solus&logoColor=white)](#-solus)
+[![Solus](https://img.shields.io/badge/Solus-9.1.6-5294E2?label=Solus%204.9&logo=solus&logoColor=white)](#-solus)
 [![AerynOS](https://img.shields.io/badge/AerynOS-3.0.3-b48ead?label=AerynOS&logoColor=white)](#-aerynos)
 [![Aurora and Bluefin](https://img.shields.io/badge/Aurora-1.2-8A63D2?label=Aurora%20%2F%20Bluefin&logo=linux&logoColor=white)](#-aurora-and-bluefin)
 [![KDE Plasma](https://img.shields.io/badge/KDE_Plasma-6-1D99F3?logo=kde&logoColor=white)](https://kde.org/plasma-desktop)
