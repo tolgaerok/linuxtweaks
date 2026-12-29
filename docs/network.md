@@ -9,6 +9,8 @@ What your connection uses right now, and switches for faster TCP (BBR), bigger b
 ## 🌐 About CAKE and bufferbloat
 CAKE on your PC keeps the flows it sends fair, so one big upload doesn't make calls lag. It's unlimited, it never caps your speed. The real fix for lag while downloading is SQM on the router, CAKE set to your real internet speed, if your router has it. A speed cap on the PC itself also slows your LAN and NAS copies, so I don't put one there.
 
+On Solus CAKE is wired only. Wi-Fi already queues fairly by itself ([mac80211 takes no queue](https://github.com/torvalds/linux/blob/master/net/mac80211/iface.c), `IFF_NO_QUEUE`), so an unlimited CAKE on top does nothing. The package pulls in [iw](https://wireless.docs.kernel.org/en/latest/en/users/documentation/iw.html), the tab needs it to read Wi-Fi power saving.
+
 ## 🎩 On Fedora
 
 ### 🌐 Network: BBR, CAKE and NetworkManager
