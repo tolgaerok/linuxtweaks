@@ -422,3 +422,12 @@ sudo moss repo add myapp-old-1_0_8-9 file:///var/lib/myapp/repo-old/1.0.8-9/ston
 ---
 
 [🏠 Wiki home](Home.md) · [⬆ Top](#top)
+
+## 🟢 Green dot on the download bar
+
+the live output bar had a hole in it where done meets not done, so there's a green dot there now that moves along. eopkg on Solus, dnf5 and flatpak on Fedora, moss and flatpak on AerynOS, flatpak only on Aurora (its image update draws no bar).
+
+- [rich progress_bar.py](https://github.com/Textualize/rich/blob/master/rich/progress_bar.py), the half bar eopkg draws
+- [dnf5 progress.cpp](https://github.com/rpm-software-management/dnf5/blob/5.4.10.0/libdnf5-cli/progressbar/widgets/progress.cpp)
+- [flatpak-cli-transaction.c](https://github.com/flatpak/flatpak/blob/1.18.6/app/flatpak-cli-transaction.c)
+- [moss fetch.rs](https://github.com/AerynOS/os-tools/blob/main/moss/src/client/fetch.rs)
