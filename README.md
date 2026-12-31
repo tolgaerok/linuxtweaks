@@ -10,8 +10,8 @@
 
 [![Fedora](https://img.shields.io/badge/Version-9.1.8-51A2DA?label=Fedora%2044%2B&logo=fedora&logoColor=white)](#-fedora)
 [![Solus](https://img.shields.io/badge/Solus-9.1.8-5294E2?label=Solus%204.9&logo=solus&logoColor=white)](#-solus)
-[![AerynOS](https://img.shields.io/badge/AerynOS-3.0.5-b48ead?label=AerynOS&logoColor=white)](#-aerynos)
-[![Aurora and Bluefin](https://img.shields.io/badge/Aurora-1.3-8A63D2?label=Aurora%20%2F%20Bluefin&logo=linux&logoColor=white)](#-aurora-and-bluefin)
+[![AerynOS](https://img.shields.io/badge/AerynOS-3.0.6-b48ead?label=AerynOS&logoColor=white)](#-aerynos)
+[![Aurora and Bluefin](https://img.shields.io/badge/Aurora-1.4-8A63D2?label=Aurora%20%2F%20Bluefin&logo=linux&logoColor=white)](#-aurora-and-bluefin)
 [![KDE Plasma](https://img.shields.io/badge/KDE_Plasma-6-1D99F3?logo=kde&logoColor=white)](https://kde.org/plasma-desktop)
 [![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)](https://www.python.org)
 [![PyQt5](https://img.shields.io/badge/PyQt5-GUI-41CD52?logo=qt&logoColor=white)](https://www.riverbankcomputing.com/software/pyqt)
