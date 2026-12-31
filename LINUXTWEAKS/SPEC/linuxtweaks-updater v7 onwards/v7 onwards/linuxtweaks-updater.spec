@@ -1,5 +1,5 @@
 Name:           linuxtweaks-updater
-Version:        9.1.12
+Version:        9.1.13
 Release:        1%{?dist}
 Summary:       🛡️ Tolga's personal System tray for 📦 dnf/flatpak updates
 License:        GPL-3.0-or-later
@@ -41,6 +41,8 @@ Requires:       /usr/bin/rsync
 Requires:       iw
 # the Network tab's DNS card
 Requires:       /usr/bin/nmcli
+# drive health on the Health tab
+Requires:       udisks2
 # the Traffic tab. not in fedora, only terra has it, so weak: there when you've got terra
 Recommends:     bandwhich
 # what my install/uninstall scripts need while they run
@@ -364,6 +366,10 @@ if [ "$1" -eq 0 ]; then
 fi
 
 %changelog
+* Thu Dec 31 2026 Tolga Erok <kingtolga@gmail.com> - 9.1.13-1
+- Health shows your drives now, so you know before one carks it
+- Memory card goes orange when stuff's stuck waiting on RAM
+
 * Thu Dec 31 2026 Tolga Erok <kingtolga@gmail.com> - 9.1.12-1
 - turning IPv6 back on reconnects by itself
 

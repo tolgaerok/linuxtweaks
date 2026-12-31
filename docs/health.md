@@ -17,7 +17,15 @@ On both builds it also spots **KMail** when you've never set up mail. KMail come
 ## 🎩 On Fedora
 
 ### 🩺 Health and the report
-The Health tab is a quick look over the whole PC, read only and no password: failed services, errors, disk, memory, crashes, SELinux, packages, the kernel, logs, autostart and since 8.2.67 Background extras. Since 8.2.26 it has a **📋 Report…** button, Brian's idea: everything it found as plain text, worst first, with the real error lines behind the red and orange cards, to copy into a message or save. Nothing leaves the PC unless you send it.
+The Health tab is a quick look over the whole PC, read only and no password: failed services, errors, disk, drive health, memory, crashes, SELinux, packages, the kernel, logs, autostart and since 8.2.67 Background extras. Since 8.2.26 it has a **📋 Report…** button, Brian's idea: everything it found as plain text, worst first, with the real error lines behind the red and orange cards, to copy into a message or save. Nothing leaves the PC unless you send it.
+
+**Drives** is one line per drive with its temp, hours and how it's going, straight from udisks2, so no password and no smartctl. Bad sectors or wear goes orange, about to die goes red. USB sticks mostly won't say. **Memory** also goes orange when stuff was stuck waiting on RAM 10% or more of the last 5 minutes, free memory alone can look fine while that's happening. Both ideas came from [singularity-desktop](https://github.com/singularityos-lab/singularity-desktop).
+
+| Source | What it says |
+|---|---|
+| [UDisks2 Drive.Ata](http://storaged.org/doc/udisks2-api/latest/gdbus-org.freedesktop.UDisks2.Drive.Ata.html) | SMART for SATA drives, temps are Kelvin |
+| [UDisks2 NVMe.Controller](http://storaged.org/doc/udisks2-api/latest/gdbus-org.freedesktop.UDisks2.NVMe.Controller.html) | NVMe health is a list of warnings, empty is good, needs udisks 2.10 |
+| [PSI](https://docs.kernel.org/accounting/psi.html) | what `some avg300` in `/proc/pressure/memory` means |
 
 The hard part is noise. Every desktop logs errors that mean nothing, and a report full of them hides the one that matters. Brian's first report had the same plasmashell line 39 times and his real errors pushed off the end. So the card and the report share one list of known noise, repeats show once with ×N, and the report just says how many it left out.
 

@@ -8,10 +8,10 @@
 
 **My one app for keeping Fedora, Solus, AerynOS, Aurora and Bluefin up to date and running well.**
 
-[![Fedora](https://img.shields.io/badge/Version-9.1.12-51A2DA?label=Fedora%2044%2B&logo=fedora&logoColor=white)](#-fedora)
-[![Solus](https://img.shields.io/badge/Solus-9.1.12-5294E2?label=Solus%204.9&logo=solus&logoColor=white)](#-solus)
-[![AerynOS](https://img.shields.io/badge/AerynOS-3.0.10-b48ead?label=AerynOS&logoColor=white)](#-aerynos)
-[![Aurora and Bluefin](https://img.shields.io/badge/Aurora-1.8-8A63D2?label=Aurora%20%2F%20Bluefin&logo=linux&logoColor=white)](#-aurora-and-bluefin)
+[![Fedora](https://img.shields.io/badge/Version-9.1.13-51A2DA?label=Fedora%2044%2B&logo=fedora&logoColor=white)](#-fedora)
+[![Solus](https://img.shields.io/badge/Solus-9.1.13-5294E2?label=Solus%204.9&logo=solus&logoColor=white)](#-solus)
+[![AerynOS](https://img.shields.io/badge/AerynOS-3.0.11-b48ead?label=AerynOS&logoColor=white)](#-aerynos)
+[![Aurora and Bluefin](https://img.shields.io/badge/Aurora-1.9-8A63D2?label=Aurora%20%2F%20Bluefin&logo=linux&logoColor=white)](#-aurora-and-bluefin)
 [![KDE Plasma](https://img.shields.io/badge/KDE_Plasma-6-1D99F3?logo=kde&logoColor=white)](https://kde.org/plasma-desktop)
 [![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)](https://www.python.org)
 [![PyQt5](https://img.shields.io/badge/PyQt5-GUI-41CD52?logo=qt&logoColor=white)](https://www.riverbankcomputing.com/software/pyqt)
@@ -72,7 +72,7 @@ It runs on **Fedora** and on **Solus**. Same app, same tabs, same look. Undernea
 | 📦 **[Boxes](docs/boxes.md)** | Fedora, Debian or Arch in a box with distrobox. On Fedora, LumineCapture for screenshots with OCR too |
 | ❄️ **[Nix](docs/nix.md)** | The Nix package manager next to yours: install a program for good, or try it without installing |
 | 🧩 **[Extras](docs/extras.md)** | Fixes and apps for one job each. WPS Office's crashing cloud helper, samba sharing, a package list backup (greys out drivers for a GPU you haven't got and brings your repos back), Dolphin search, after suspend, shut down faster, WordCraft and virt-manager on all three, and on Solus LumineCapture, MEGAsync and eopkg 6 |
-| 🩺 **[Health](docs/health.md)** | A quick look over the whole PC, with a fix button where there is one, and a report you can send |
+| 🩺 **[Health](docs/health.md)** | A quick look over the whole PC, drive health too, with a fix button where there is one, and a report you can send |
 
 🌀 **On Solus and want eopkg 6 before stable gets it?** Extras has a card for it, Try swaps just eopkg for unstable's one, Back puts 5 back. [How it works](docs/extras.md#-eopkg-6)
 
