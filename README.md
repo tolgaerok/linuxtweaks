@@ -9,9 +9,9 @@
 **My one app for keeping Fedora, Solus, AerynOS, Aurora and Bluefin up to date and running well.**
 
 [![Fedora](https://img.shields.io/badge/Version-9.1.10-51A2DA?label=Fedora%2044%2B&logo=fedora&logoColor=white)](#-fedora)
-[![Solus](https://img.shields.io/badge/Solus-9.1.9-5294E2?label=Solus%204.9&logo=solus&logoColor=white)](#-solus)
-[![AerynOS](https://img.shields.io/badge/AerynOS-3.0.7-b48ead?label=AerynOS&logoColor=white)](#-aerynos)
-[![Aurora and Bluefin](https://img.shields.io/badge/Aurora-1.5-8A63D2?label=Aurora%20%2F%20Bluefin&logo=linux&logoColor=white)](#-aurora-and-bluefin)
+[![Solus](https://img.shields.io/badge/Solus-9.1.10-5294E2?label=Solus%204.9&logo=solus&logoColor=white)](#-solus)
+[![AerynOS](https://img.shields.io/badge/AerynOS-3.0.8-b48ead?label=AerynOS&logoColor=white)](#-aerynos)
+[![Aurora and Bluefin](https://img.shields.io/badge/Aurora-1.6-8A63D2?label=Aurora%20%2F%20Bluefin&logo=linux&logoColor=white)](#-aurora-and-bluefin)
 [![KDE Plasma](https://img.shields.io/badge/KDE_Plasma-6-1D99F3?logo=kde&logoColor=white)](https://kde.org/plasma-desktop)
 [![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)](https://www.python.org)
 [![PyQt5](https://img.shields.io/badge/PyQt5-GUI-41CD52?logo=qt&logoColor=white)](https://www.riverbankcomputing.com/software/pyqt)
