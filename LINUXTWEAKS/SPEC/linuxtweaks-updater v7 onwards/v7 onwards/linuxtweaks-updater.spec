@@ -1,5 +1,5 @@
 Name:           linuxtweaks-updater
-Version:        9.1.11
+Version:        9.1.12
 Release:        1%{?dist}
 Summary:       🛡️ Tolga's personal System tray for 📦 dnf/flatpak updates
 License:        GPL-3.0-or-later
@@ -364,6 +364,9 @@ if [ "$1" -eq 0 ]; then
 fi
 
 %changelog
+* Thu Dec 31 2026 Tolga Erok <kingtolga@gmail.com> - 9.1.12-1
+- turning IPv6 back on reconnects by itself
+
 * Thu Dec 31 2026 Tolga Erok <kingtolga@gmail.com> - 9.1.11-1
 - IPv6 on the DNS card and Turn IPv6 off now work together
 
