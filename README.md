@@ -9,7 +9,7 @@
 **My one app for keeping Fedora, Solus, AerynOS, Aurora and Bluefin up to date and running well.**
 
 [![Fedora](https://img.shields.io/badge/Version-9.1.8-51A2DA?label=Fedora%2044%2B&logo=fedora&logoColor=white)](#-fedora)
-[![Solus](https://img.shields.io/badge/Solus-9.1.8-5294E2?label=Solus%204.9&logo=solus&logoColor=white)](#-solus)
+[![Solus](https://img.shields.io/badge/Solus-9.1.9-5294E2?label=Solus%204.9&logo=solus&logoColor=white)](#-solus)
 [![AerynOS](https://img.shields.io/badge/AerynOS-3.0.6-b48ead?label=AerynOS&logoColor=white)](#-aerynos)
 [![Aurora and Bluefin](https://img.shields.io/badge/Aurora-1.4-8A63D2?label=Aurora%20%2F%20Bluefin&logo=linux&logoColor=white)](#-aurora-and-bluefin)
 [![KDE Plasma](https://img.shields.io/badge/KDE_Plasma-6-1D99F3?logo=kde&logoColor=white)](https://kde.org/plasma-desktop)
@@ -66,7 +66,7 @@ It runs on **Fedora** and on **Solus**. Same app, same tabs, same look. Undernea
 | 🫟 **[Updates](docs/updates.md)** | DNF (Fedora) or eopkg (Solus) and Flatpak in one place, security fixes marked, installs when you say so |
 | 💽 **[Drives](docs/drives.md)** | I/O scheduler and read-ahead per drive, kept after a reboot |
 | 🧠 **[Memory](docs/memory.md)** | zram, swappiness, a few desktop tweaks and Browser in RAM, explained in plain words |
-| 🌐 **[Network](docs/network.md)** | BBR, bigger buffers, CAKE, Wi-Fi power saving, IPv6, network shares |
+| 🌐 **[Network](docs/network.md)** | BBR, bigger buffers, CAKE, Wi-Fi power saving, IPv6, network shares, DNS |
 | 🐧 **[Kernels](docs/kernels.md)** | Pick the default kernel, remove old ones safely |
 | 🎮 **[GPU](docs/gpu.md)** | Fedora: where the NVIDIA driver comes from, the right branch for your card, and the tweaks Solus ships. All 3 with NVIDIA: the VRAM limit |
 | 📦 **[Boxes](docs/boxes.md)** | Fedora, Debian or Arch in a box with distrobox. On Fedora, LumineCapture for screenshots with OCR too |

@@ -6,6 +6,13 @@
 
 What your connection uses right now, and switches for faster TCP (BBR), bigger buffers, CAKE on Wi-Fi and wired, Wi-Fi power saving off and IPv6 off. Drop network shares before the network goes, so logout and shutdown don't hang on an sshfs, samba or nfs share. Every switch says what it does.
 
+## 🔎 DNS
+Pick Quad9, Cloudflare, AdGuard, Control D or DNS4EU, over IPv4, IPv6 or both, encrypted if systemd-resolved is running. Test them all times each one from your own line. Auto checks every 5 to 60 minutes and moves you when yours stops answering or another of the same kind is much faster. Put it back gives you your old settings.
+
+Names your router hands out stop working while it's on. On a VPN some lookups may go around it. Hit Put it back if a hotel Wi-Fi login page won't open.
+
+Where resolved isn't running (AerynOS out of the box) it sets the servers through NetworkManager, without encryption.
+
 ## 🌐 About CAKE and bufferbloat
 CAKE on your PC keeps the flows it sends fair, so one big upload doesn't make calls lag. It's unlimited, it never caps your speed. The real fix for lag while downloading is SQM on the router, CAKE set to your real internet speed, if your router has it. A speed cap on the PC itself also slows your LAN and NAS copies, so I don't put one there.
 
