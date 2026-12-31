@@ -1,5 +1,5 @@
 Name:           linuxtweaks-updater
-Version:        9.1.9
+Version:        9.1.10
 Release:        1%{?dist}
 Summary:       🛡️ Tolga's personal System tray for 📦 dnf/flatpak updates
 License:        GPL-3.0-or-later
@@ -364,6 +364,11 @@ if [ "$1" -eq 0 ]; then
 fi
 
 %changelog
+* Thu Dec 31 2026 Tolga Erok <kingtolga@gmail.com> - 9.1.10-1
+- DNS picker on the Network tab
+- test them all finds the quickest from your line
+- auto keeps you on a good one, put it back undoes it
+
 * Thu Dec 31 2026 Tolga Erok <kingtolga@gmail.com> - 9.1.9-1
 - DNS picker on the Network tab
 - test them all finds the quickest from your line
