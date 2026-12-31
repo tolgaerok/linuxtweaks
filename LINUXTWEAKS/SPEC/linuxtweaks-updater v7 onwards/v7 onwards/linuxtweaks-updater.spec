@@ -1,5 +1,5 @@
 Name:           linuxtweaks-updater
-Version:        9.1.7
+Version:        9.1.8
 Release:        1%{?dist}
 Summary:       🛡️ Tolga's personal System tray for 📦 dnf/flatpak updates
 License:        GPL-3.0-or-later
@@ -362,6 +362,9 @@ if [ "$1" -eq 0 ]; then
 fi
 
 %changelog
+* Thu Dec 31 2026 Tolga Erok <kingtolga@gmail.com> - 9.1.8-1
+- Green dot shows where the download's up to, no more hole
+
 * Thu Dec 31 2026 Tolga Erok <kingtolga@gmail.com> - 9.1.7-1
 - boxes tab finds distrobox 2.0 again
 
