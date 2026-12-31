@@ -1,5 +1,5 @@
 Name:           linuxtweaks-updater
-Version:        9.1.8
+Version:        9.1.9
 Release:        1%{?dist}
 Summary:       🛡️ Tolga's personal System tray for 📦 dnf/flatpak updates
 License:        GPL-3.0-or-later
@@ -39,6 +39,8 @@ Requires:       duf
 Requires:       /usr/bin/rsync
 # the network tab reads wi-fi power saving with it
 Requires:       iw
+# the Network tab's DNS card
+Requires:       /usr/bin/nmcli
 # the Traffic tab. not in fedora, only terra has it, so weak: there when you've got terra
 Recommends:     bandwhich
 # what my install/uninstall scripts need while they run
@@ -109,7 +111,7 @@ install -Dm644 -t "$_app"/tray tray/*.py tray/%{name}-icon.png
 # the tray menu's own Nord icons
 install -Dm644 -t "$_app"/tray/icons tray/icons/*.svg
 chmod 755 "$_app"/tray/tray.py
-install -Dm755 -t "$_app"/bin bin/cleanup.sh bin/restart-tray.sh bin/%{name}-upgrade-helper bin/%{name}-set-scheduler bin/%{name}-memtune bin/%{name}-kernels bin/%{name}-journal bin/%{name}-tweaks bin/%{name}-gpu bin/%{name}-pty bin/%{name}-wps-mask bin/%{name}-self-update bin/%{name}-autoremove
+install -Dm755 -t "$_app"/bin bin/cleanup.sh bin/restart-tray.sh bin/%{name}-upgrade-helper bin/%{name}-set-scheduler bin/%{name}-memtune bin/%{name}-kernels bin/%{name}-journal bin/%{name}-tweaks bin/%{name}-gpu bin/%{name}-pty bin/%{name}-wps-mask bin/%{name}-self-update bin/%{name}-autoremove bin/%{name}-dns
 # the install window's root part and the polkit rule that asks for it in plain words
 install -Dm644 -t %{buildroot}%{_datadir}/polkit-1/actions usr/share/polkit-1/actions/org.linuxtweaks.updater.policy
 # my signing key, so Check for LinuxTweaks updates can check a download from GitHub
@@ -362,6 +364,11 @@ if [ "$1" -eq 0 ]; then
 fi
 
 %changelog
+* Thu Dec 31 2026 Tolga Erok <kingtolga@gmail.com> - 9.1.9-1
+- DNS picker on the Network tab
+- test them all finds the quickest from your line
+- auto keeps you on a good one, put it back undoes it
+
 * Thu Dec 31 2026 Tolga Erok <kingtolga@gmail.com> - 9.1.8-1
 - Green dot shows where the download's up to, no more hole
 
