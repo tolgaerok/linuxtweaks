@@ -4,7 +4,7 @@
 
 ![Linux Tweaks](https://raw.githubusercontent.com/tolgaerok/linuxtweaks/main/FUN/FUN_IMAGES/1744722407588.png)
 
-# 🫟 LinuxTweaks 2026
+# 🫟 LinuxTweaks 2027
 
 **My one app for keeping Fedora, Solus, AerynOS, Aurora and Bluefin up to date and running well.**
 
