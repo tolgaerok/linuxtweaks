@@ -6,6 +6,8 @@
 
 Every real drive on a card, with its I/O scheduler and read-ahead and a dropdown to change each one. A change works straight away and stays after a reboot, for that exact drive. This used to be my LinuxTweaks-IO app.
 
+Each card also says which OS is on the drive, with **running now** on the one you booted and **boots first** on the first pick in the boot menu. No password. A drive that isn't mounted can't be read, so it shows the boot menu's name for it if there is one.
+
 ## 💽 Why your drive picks go by serial number
 Linux names your drives at boot: sda, sdb and so on. Usually in the same order, but not always. A USB disk plugged in at boot, or a cable moved to another port, is enough to shuffle them, and a pick saved for "sda" would land on the wrong drive. A serial number never changes, so your pick stays with that exact drive. Drives without a serial are matched by name.
 

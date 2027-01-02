@@ -10,7 +10,7 @@
 
 [![Fedora](https://img.shields.io/badge/Version-9.1.13-51A2DA?label=Fedora%2044%2B&logo=fedora&logoColor=white)](#-fedora)
 [![Solus](https://img.shields.io/badge/Solus-9.1.13-5294E2?label=Solus%204.9&logo=solus&logoColor=white)](#-solus)
-[![AerynOS](https://img.shields.io/badge/AerynOS-3.0.11-b48ead?label=AerynOS&logoColor=white)](#-aerynos)
+[![AerynOS](https://img.shields.io/badge/AerynOS-3.0.12-b48ead?label=AerynOS&logoColor=white)](#-aerynos)
 [![Aurora and Bluefin](https://img.shields.io/badge/Aurora-1.9-8A63D2?label=Aurora%20%2F%20Bluefin&logo=linux&logoColor=white)](#-aurora-and-bluefin)
 [![KDE Plasma](https://img.shields.io/badge/KDE_Plasma-6-1D99F3?logo=kde&logoColor=white)](https://kde.org/plasma-desktop)
 [![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)](https://www.python.org)
@@ -64,7 +64,7 @@ It runs on (KDE): **Fedora workstation**, **Aurora/Silverblue**, **AerynOS** and
 | Tab | In short |
 |---|---|
 | 🫟 **[Updates](docs/updates.md)** | DNF (Fedora) or eopkg (Solus) and Flatpak in one place, security fixes marked, installs when you say so |
-| 💽 **[Drives](docs/drives.md)** | I/O scheduler and read-ahead per drive, kept after a reboot |
+| 💽 **[Drives](docs/drives.md)** | I/O scheduler and read-ahead per drive, kept after a reboot, and which OS is on each one |
 | 🧠 **[Memory](docs/memory.md)** | zram, swappiness, a few desktop tweaks and Browser in RAM, explained in plain words |
 | 🌐 **[Network](docs/network.md)** | BBR, bigger buffers, CAKE, Wi-Fi power saving, IPv6, network shares, DNS |
 | 🐧 **[Kernels](docs/kernels.md)** | Pick the default kernel, remove old ones safely |
