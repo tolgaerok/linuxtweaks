@@ -1,5 +1,5 @@
 Name:           linuxtweaks-updater
-Version:        9.1.13
+Version:        9.1.14
 Release:        1%{?dist}
 Summary:       🛡️ Tolga's personal System tray for 📦 dnf/flatpak updates
 License:        GPL-3.0-or-later
@@ -366,6 +366,10 @@ if [ "$1" -eq 0 ]; then
 fi
 
 %changelog
+* Sat Jan 02 2027 Tolga Erok <kingtolga@gmail.com> - 9.1.14-1
+- drive cards say which OS is on each drive
+- tags for the one you're running and the one that boots first
+
 * Thu Dec 31 2026 Tolga Erok <kingtolga@gmail.com> - 9.1.13-1
 - Health shows your drives now, so you know before one carks it
 - Memory card goes orange when stuff's stuck waiting on RAM
